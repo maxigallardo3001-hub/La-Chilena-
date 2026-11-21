@@ -1,12 +1,15 @@
 import hmac
+import logging
 from dataclasses import dataclass
 
 from fastapi import Depends, Header, Request
 
 from .errors import ApiError
+from .logging_setup import log
 from .vault import VaultSecrets
 
 ASSERTERS = ("api-gateway", "graphql-gateway")
+logger = logging.getLogger("guard")
 
 
 @dataclass(frozen=True)
@@ -44,7 +47,10 @@ class Guard:
         async def dependency(x_service_credential: str = Header(default="")) -> str:
             caller = self.auth.caller_of(x_service_credential, allowed)
             if caller is None:
+                log(logger, "service_call_rejected", accepted_callers=list(allowed),
+                    reason="sin credencial" if not x_service_credential else "credencial no coincide con Vault")
                 raise ApiError(403, "FORBIDDEN", "Llamada no autorizada")
+            log(logger, "service_call_verified", caller=caller, checked_against="vault")
             return caller
 
         return dependency
@@ -55,10 +61,14 @@ class Guard:
         async def dependency(request: Request, caller: str = Depends(caller_dependency)) -> Identity:
             user_id = request.headers.get("x-authenticated-user", "")
             if not user_id:
+                log(logger, "identity_rejected", caller=caller, reason="sin identidad propagada")
                 raise ApiError(401, "UNAUTHENTICATED", "Se requiere una sesión válida")
             granted = tuple(r for r in request.headers.get("x-authenticated-roles", "").split(",") if r)
             if roles and not set(roles) & set(granted):
+                log(logger, "identity_rejected", caller=caller, user_id=user_id, roles=list(granted),
+                    required=list(roles), reason="rol sin permiso")
                 raise ApiError(403, "FORBIDDEN", "No tienes permiso para esta acción")
+            log(logger, "identity_accepted", caller=caller, user_id=user_id, roles=list(granted))
             return Identity(user_id=user_id, roles=granted, caller=caller)
 
         return dependency

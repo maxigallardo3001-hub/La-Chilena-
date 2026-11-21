@@ -335,10 +335,13 @@ async def login(body: LoginIn, _caller: str = Depends(from_gateway)):
 async def introspect(body: IntrospectIn, _caller: str = Depends(from_gateway)):
     found = await lookup_session(body.token)
     if not found:
+        log(logger, "session_validation", active=False, reason="sesión inexistente o vencida")
         return IntrospectOut(active=False)
     session, account = found
     csrf = derive_csrf(body.token)
     csrf_valid = None if body.csrf is None else hmac.compare_digest(body.csrf.encode(), csrf.encode())
+    log(logger, "session_validation", active=True, user_id=account["_id"], roles=[account["role"]],
+        write_check_ok=csrf_valid)
     expires = min(utcnow() + IDLE_TIMEOUT, session["absoluteExpiresAt"])
     await state.db.sessions.update_one({"_id": session["_id"]}, {"$set": {"expiresAt": expires}})
     return IntrospectOut(

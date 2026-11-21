@@ -1,9 +1,14 @@
 import asyncio
+import logging
 import os
 import ssl
 import time
 
 import httpx
+
+from .logging_setup import log
+
+logger = logging.getLogger("vault")
 
 
 class SecretsUnavailable(RuntimeError):
@@ -46,6 +51,7 @@ class VaultSecrets:
             try:
                 self._data = await self._fetch()
                 self._loaded_at = time.monotonic()
+                log(logger, "secrets_loaded", source="vault", path=f"secret/data/{self.path}", keys=len(self._data))
                 return
             except Exception as exc:
                 last = exc
@@ -57,7 +63,9 @@ class VaultSecrets:
             try:
                 self._data = await self._fetch()
                 self._loaded_at = time.monotonic()
+                log(logger, "secrets_refreshed", source="vault", path=f"secret/data/{self.path}", keys=len(self._data))
             except Exception as exc:
+                log(logger, "secrets_refresh_failed", source="vault", path=f"secret/data/{self.path}")
                 raise SecretsUnavailable("Vault no responde y la copia local venció") from exc
 
     def get(self, key: str, default=None):

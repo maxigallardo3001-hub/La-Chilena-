@@ -117,7 +117,11 @@ async def introspect(token: str, csrf: str | None) -> dict:
     if response.status_code != 200:
         log(logger, "introspect_failed", status=response.status_code)
         raise ApiError(503, "AUTH_UNAVAILABLE", "No se pudo verificar la sesión")
-    return response.json()
+    info = response.json()
+    log(logger, "auth_validation", target="auth", path="/introspect", status=response.status_code,
+        active=info.get("active"), user_id=info.get("user_id"), roles=info.get("roles"),
+        write_check=csrf is not None, write_check_ok=info.get("csrfValid"))
+    return info
 
 
 async def authenticate(route, request: Request):
@@ -149,6 +153,7 @@ async def authenticate(route, request: Request):
         raise ApiError(403, "PASSWORD_CHANGE_REQUIRED", "Debes cambiar tu contraseña antes de continuar")
     roles = tuple(info.get("roles") or ())
     if route.roles and not set(route.roles) & set(roles):
+        log(logger, "route_denied", route=route.id, required=list(route.roles), roles=list(roles))
         raise ApiError(403, "FORBIDDEN", "No tienes permiso para esta acción")
     return Identity(user_id=info["user_id"], roles=roles, caller="api-gateway"), info
 
@@ -179,6 +184,9 @@ async def forward(route, params: dict, request: Request, identity, body: bytes, 
         if exc.status == 503:
             raise ApiError(502, "BAD_GATEWAY", "El servicio no está disponible")
         raise
+    log(logger, "route_forwarded", route=route.id, method=request.method, target=route.target,
+        internal_path=route.internal.format(**params), status=upstream.status_code,
+        identity=identity.user_id if identity else None)
     if upstream.status_code == 500:
         raise ApiError(502, "BAD_GATEWAY", "El servicio no pudo procesar la solicitud")
     return upstream
