@@ -1,0 +1,18 @@
+INC-01 - re-ejecución: clon nuevo en Windows después de INC1 (core.autocrlf=true)
+fecha: 2026-11-21T20:43:37-03:00
+commit: adbccfa
+
+$ file infra/certs/gen-certs.sh infra/vault/init.sh
+infra/certs/gen-certs.sh: POSIX shell script, ASCII text executable
+infra/vault/init.sh:      POSIX shell script, ASCII text executable
+
+$ docker compose -p lachilena-clon up -d --wait certs
+ Container lachilena-clon-certs-1 Healthy 
+
+$ docker compose -p lachilena-clon logs certs
+certs-1  | Certificate request self-signature ok
+certs-1  | subject=CN=mailcheck-sim
+certs-1  | Certificados generados
+
+$ docker compose -p lachilena-clon ps -a
+certs Exited (0) Less than a second ago

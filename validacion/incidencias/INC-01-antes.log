@@ -1,0 +1,16 @@
+RUN00a - clon nuevo de v3.0-base en Windows (core.autocrlf=true)
+fecha: 2026-11-21T20:32:32-03:00
+commit: 3c69ea7
+
+$ file infra/certs/gen-certs.sh infra/vault/init.sh
+infra/certs/gen-certs.sh: POSIX shell script, ASCII text executable, with CRLF line terminators
+infra/vault/init.sh:      POSIX shell script, ASCII text executable, with CRLF line terminators
+
+$ docker compose up -d --wait certs
+container la-chilena-certs-1 exited (2)
+
+$ docker compose logs certs
+certs-1  | /gen-certs.sh: set: line 2: illegal option -
+
+$ docker compose ps -a
+certs Exited (2) 22 seconds ago
