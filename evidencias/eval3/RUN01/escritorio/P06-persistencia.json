@@ -1,0 +1,6 @@
+{
+  "pedido": "{\"_id\":\"ORD-2026-1121-0002\",\"status\":\"pendiente_pago\",\"paymentMethod\":\"deposito\",\"total\":1800,\"idempotencyKey\":\"c9c80d00b76a40f4b0e85d06655364a0\",\"createdAt\":{\"$date\":\"2026-11-21T23:50:26.736Z\"},\"history\":[{\"status\":\"pendiente_pago\"}]}",
+  "cobro": "{\"orderId\":\"ORD-2026-1121-0002\",\"method\":\"deposito\",\"amount\":1800,\"status\":\"pendiente\"}",
+  "boleta": "null",
+  "pedidosConLaMismaLlave": "1"
+}
