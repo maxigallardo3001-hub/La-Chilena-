@@ -1,0 +1,41 @@
+INC-02 - regresión de tests/frontend-api.test.js después de INC2
+fecha: 2026-11-21T20:43:19-03:00
+commit: 32be521
+
+$ node --test tests/frontend-api.test.js
+✖ el login guarda solo el token CSRF y el usuario en memoria, y usa cookies del mismo origen (2.059ms)
+✔ el token CSRF se envía solo en los verbos que modifican datos (1.1156ms)
+✔ un 401 limpia el estado local y avisa a la pantalla (0.7218ms)
+✔ mensajes para el usuario según el estado (0.6556ms)
+✔ el cambio de contraseña obligatorio conserva el mensaje del servidor (0.3932ms)
+✔ session() devuelve null sin sesión y logout limpia aunque la sesión ya no exista (0.6732ms)
+✔ una caída de red se informa como estado 0 (0.2982ms)
+✔ las llaves de idempotencia son únicas y válidas para el gateway (3.6287ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 7
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+
+✖ failing tests:
+
+test at tests\frontend-api.test.js:17:1
+✖ el login guarda solo el token CSRF y el usuario en memoria, y usa cookies del mismo origen (2.059ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'include'
+  - 'same-origin'
+  
+      at TestContext.<anonymous> (C:\Users\maxig\Downloads\la-chilena-entrega\la-chilena\tests\frontend-api.test.js:20:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'include',
+    expected: 'same-origin',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -14,10 +14,11 @@ function mockFetch(handler) {
 
 test.beforeEach(() => { api.state.csrf = null; api.state.user = null; api.state.onUnauthenticated = null; });
 
-test('el login guarda solo el token CSRF y el usuario en memoria, y usa cookies del mismo origen', async () => {
+test('el login guarda solo el token CSRF y el usuario en memoria, y envía la cookie al gateway con credentials include', async () => {
   const calls = mockFetch(() => ({ status: 200, body: { user: { id: 'u1', name: 'Ana', role: 'cliente' }, mustChangePassword: false, csrfToken: 'tok', expiresIn: 900 } }));
   const user = await api.login('a@b.cl', 'x');
-  assert.strictEqual(calls[0].init.credentials, 'same-origin');
+  assert.strictEqual(calls[0].init.credentials, 'include');
+  assert.strictEqual(calls[0].url, '/api/v1/auth/login');
   assert.strictEqual(user.role, 'cliente');
   assert.strictEqual(api.state.csrf, 'tok');
   assert.ok(!('token' in api.state));

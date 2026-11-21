@@ -1,0 +1,19 @@
+INC-02 - re-ejecución después de la corrección
+fecha: 2026-11-21T20:43:19-03:00
+
+$ node --test tests/frontend-api.test.js
+✔ el login guarda solo el token CSRF y el usuario en memoria, y envía la cookie al gateway con credentials include (1.356ms)
+✔ el token CSRF se envía solo en los verbos que modifican datos (16.7589ms)
+✔ un 401 limpia el estado local y avisa a la pantalla (0.7463ms)
+✔ mensajes para el usuario según el estado (0.6628ms)
+✔ el cambio de contraseña obligatorio conserva el mensaje del servidor (0.379ms)
+✔ session() devuelve null sin sesión y logout limpia aunque la sesión ya no exista (0.5271ms)
+✔ una caída de red se informa como estado 0 (0.3266ms)
+✔ las llaves de idempotencia son únicas y válidas para el gateway (3.3413ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
