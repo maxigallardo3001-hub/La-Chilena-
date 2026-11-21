@@ -36,6 +36,26 @@ Set-Multiplier 200
 Invoke-Suite "e2e" @("python", "e2e.py")
 Invoke-Suite "contracts" @("python", "contracts.py")
 
+$resilienceLog = Join-Path $out "resilience.log"
+$script:resilienceExit = 0
+function Invoke-Phase($phase) {
+    docker compose --profile tests run --rm --no-deps tests python resilience.py $phase 2>$null | Out-File -Append -Encoding utf8 $resilienceLog
+    if ($LASTEXITCODE -ne 0) { $script:resilienceExit = $LASTEXITCODE }
+}
+Remove-Item -ErrorAction SilentlyContinue $resilienceLog
+Invoke-Phase "bordes"
+foreach ($service in @("inventory", "payments", "auth")) {
+    docker compose stop $service 2>$null | Out-Null
+    Invoke-Phase "sin-$service"
+    docker compose up -d --wait $service 2>$null | Out-Null
+}
+Invoke-Phase "recuperado"
+Invoke-Phase "antes-reinicio"
+docker compose down 2>$null | Out-Null
+docker compose up -d --wait 2>$null | Out-Null
+Invoke-Phase "tras-reinicio"
+"{0,-16} exit={1}" -f "resilience", $script:resilienceExit
+
 $ui = Join-Path $out "ui.log"
 docker compose --profile tests run --rm ui-tests 2>$null | Out-File -Encoding utf8 $ui
 "{0,-16} exit={1}" -f "ui", $LASTEXITCODE
