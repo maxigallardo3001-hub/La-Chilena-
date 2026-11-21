@@ -33,6 +33,7 @@
     </div>
   </div>
 
+  <p id="ordersNotice" role="status" style="display:none; margin:0 0 12px; padding:10px 12px; border-left:4px solid var(--maroon); background:#fff4f2; color:var(--maroon);"></p>
   <div id="ordersList"></div>
   <div id="moreWrap" style="text-align:center; margin-top:16px;" hidden>
     <button class="btn btn-ghost btn-sm" id="loadMoreBtn" onclick="loadMoreOrders()">Cargar más pedidos</button>
@@ -184,6 +185,10 @@ async function fetchOrders(reset = true) {
       el.innerHTML = `<div class="empty-state"><p>${esc(msg)}</p></div>`;
       return;
     }
+    const notice = document.getElementById('ordersNotice');
+    const listMissing = missingParts(res);
+    notice.textContent = partialNotice(listMissing);
+    notice.style.display = listMissing.length ? 'block' : 'none';
     const nodes = (conn.edges || []).map(e => e.node);
     loadedOrders = reset ? nodes : loadedOrders.concat(nodes);
     endCursor = conn.pageInfo ? conn.pageInfo.endCursor : null;
@@ -192,6 +197,22 @@ async function fetchOrders(reset = true) {
   } catch (err) {
     el.innerHTML = `<div class="empty-state"><p>${esc(err.userMessage || 'No se pudieron consultar los pedidos.')}</p></div>`;
   }
+}
+
+function missingParts(res) {
+  const parts = new Set();
+  ((res && res.errors) || []).forEach((error) => {
+    const path = (error.path || []).join('.');
+    if (path.includes('producto')) parts.add('detalle de los productos');
+    if (path.includes('pago')) parts.add('estado del cobro');
+  });
+  return [...parts];
+}
+
+function partialNotice(parts) {
+  return parts.length
+    ? `Parte de la información no está disponible en este momento (${parts.join(' y ')}). Intenta de nuevo más tarde.`
+    : '';
 }
 
 function loadMoreOrders() {
@@ -251,10 +272,11 @@ async function openDetailModal(orderId) {
     }
     const p = summary.pedido;
     const st = statusInfo(p.estado);
+    const missing = missingParts(res);
     const payLabel = summary.medioPago === 'SERVIPAG' ? 'Servipag' : 'Depósito bancario';
     const pagoInfo = summary.pago
       ? `${esc(summary.pago.estado)}${summary.pago.pagadoEn ? ' (' + fmtDate(summary.pago.pagadoEn) + ')' : ''}`
-      : 'Pendiente';
+      : missing.includes('estado del cobro') ? 'No disponible en este momento' : 'Sin cobro registrado';
     const itemsHtml = (p.items || []).map(it => `
       <div style="display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid var(--line);">
         <div>
@@ -267,6 +289,7 @@ async function openDetailModal(orderId) {
       <li style="margin-bottom:4px;"><strong>${esc(statusInfo(h.estado).label)}</strong> — ${fmtDate(h.en)}</li>`).join('');
 
     body.innerHTML = `
+      ${missing.length ? `<p role="status" style="margin:0 0 12px; padding:8px 10px; border-left:4px solid var(--maroon); background:#fff4f2; color:var(--maroon);">${esc(partialNotice(missing))}</p>` : ''}
       <div style="margin-bottom:12px; display:flex; justify-content:space-between; align-items:center;">
         <span class="badge ${st.cls}">${esc(st.label)}</span>
         <strong>Total: ${fmtCLP(p.total)}</strong>
