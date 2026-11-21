@@ -26,6 +26,7 @@
     }
   }
 
+  const API_BASE = root.LA_CHILENA_API || '/api/v1';
   const state = { csrf: null, user: null, onUnauthenticated: null };
 
   function clearSession() {
@@ -35,7 +36,7 @@
 
   async function request(method, path, options = {}) {
     const headers = { Accept: 'application/json', ...(options.headers || {}) };
-    const init = { method, credentials: 'same-origin', headers };
+    const init = { method, credentials: 'include', headers };
     if (options.body !== undefined) {
       init.body = JSON.stringify(options.body);
       headers['Content-Type'] = 'application/json';
@@ -43,7 +44,7 @@
     if (state.csrf && method !== 'GET') headers['X-CSRF-Token'] = state.csrf;
     let response;
     try {
-      response = await fetch('/api/v1' + path + (options.query ? '?' + new URLSearchParams(options.query) : ''), init);
+      response = await fetch(API_BASE + path + (options.query ? '?' + new URLSearchParams(options.query) : ''), init);
     } catch (_) {
       throw new ApiError(0, 'NETWORK', 'Sin conexión');
     }

@@ -4,7 +4,9 @@ import sys
 
 from playwright.sync_api import expect, sync_playwright
 
-BASE = os.environ.get("UI_BASE_URL", "https://localhost:8443")
+from browser_net import BROWSER_ARGS, start_forwarding
+
+BASE = os.environ.get("UI_BASE_URL", "https://localhost:8080")
 SHOTS = os.environ.get("SHOTS_DIR", "/evidencias/capturas")
 DEMO = {
     "cliente": ("constanza@gmail.com", os.environ["DEMO_PASSWORD_CLIENTE"]),
@@ -258,8 +260,9 @@ def run(browser):
 
 def main():
     os.makedirs(SHOTS, exist_ok=True)
+    start_forwarding()
     with sync_playwright() as playwright:
-        browser = playwright.chromium.launch()
+        browser = playwright.chromium.launch(args=BROWSER_ARGS)
         try:
             run(browser)
         except Exception as error:

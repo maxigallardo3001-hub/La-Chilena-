@@ -32,7 +32,7 @@ services:
     image: alpine/openssl@sha256:96e53bf9b9041fdc8a33ea61356688506bbddc368c70d6e8a9acdd28475e8537
     entrypoint: ["/bin/sh", "/gen-certs.sh"]
     environment:
-      SERVICES: "vault auth gateway clients inventory orders payments notifications graphql servipag-sim mailcheck-sim"
+      SERVICES: "frontend vault auth gateway clients inventory orders payments notifications graphql servipag-sim mailcheck-sim"
     volumes:
       - ./infra/certs/gen-certs.sh:/gen-certs.sh:ro
       - pki:/certs
@@ -396,14 +396,13 @@ services:
       ORDERS_URL: https://orders:8400
       PAYMENTS_URL: https://payments:8500
       GRAPHQL_URL: https://graphql:8700
-      ALLOWED_ORIGINS: https://localhost:8443
+      ALLOWED_ORIGINS: https://localhost:8080
       RATE_LIMIT_MULTIPLIER: "${RATE_LIMIT_MULTIPLIER:-1}"
     ports:
       - "8443:8443"
     volumes:
       - pki:/certs:ro
       - vtok-gateway:/run/vault:ro
-      - ./frontend:/app/static:ro
     depends_on:
       certs:
         condition: service_completed_successfully
@@ -418,6 +417,26 @@ services:
       retries: 10
     networks: [private, public]
 
+
+  frontend:
+    image: nginx:1.27.3-alpine
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./frontend:/usr/share/nginx/html:ro
+      - ./infra/frontend/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - pki:/certs:ro
+    depends_on:
+      certs:
+        condition: service_completed_successfully
+      gateway:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null --no-check-certificate https://127.0.0.1:8080/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks: [public]
   tests:
     profiles: ["tests"]
     build:
@@ -462,9 +481,11 @@ services:
       context: .
       dockerfile: docker/ui-tests.Dockerfile
     env_file: .env
-    network_mode: "service:gateway"
+    environment:
+      UI_FORWARD: "8080=frontend:8080,8443=gateway:8443"
     volumes:
       - ./evidencias:/evidencias
     depends_on:
-      gateway:
+      frontend:
         condition: service_healthy
+    networks: [public]

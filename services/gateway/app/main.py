@@ -8,7 +8,7 @@ from types import SimpleNamespace
 
 from fastapi import Request, Response
 from fastapi.responses import JSONResponse
-from fastapi.staticfiles import StaticFiles
+from fastapi.middleware.cors import CORSMiddleware
 
 from lachilena_common.app_factory import create_app
 from lachilena_common.errors import ApiError, envelope
@@ -24,7 +24,7 @@ logger = logging.getLogger("gateway")
 
 SESSION_COOKIE = "__Host-sid"
 UNSAFE_METHODS = {"POST", "PUT", "DELETE", "PATCH"}
-ALLOWED_ORIGINS = {o.strip() for o in os.getenv("ALLOWED_ORIGINS", "https://localhost:8443").split(",") if o.strip()}
+ALLOWED_ORIGINS = {o.strip() for o in os.getenv("ALLOWED_ORIGINS", "https://localhost:8080").split(",") if o.strip()}
 TARGETS = {
     "auth": "AUTH_URL", "clients": "CLIENTS_URL", "inventory": "INVENTORY_URL",
     "orders": "ORDERS_URL", "payments": "PAYMENTS_URL", "graphql": "GRAPHQL_URL",
@@ -260,5 +260,12 @@ async def handle(route, params: dict, request: Request):
     return relay(upstream)
 
 
-if os.path.isdir("/app/static"):
-    app.mount("/", StaticFiles(directory="/app/static", html=True), name="static")
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=sorted(ALLOWED_ORIGINS),
+    allow_credentials=True,
+    allow_methods=["GET", "POST", "PUT", "DELETE"],
+    allow_headers=["Content-Type", "X-CSRF-Token", "Idempotency-Key"],
+    expose_headers=["X-Correlation-Id"],
+    max_age=600,
+)
