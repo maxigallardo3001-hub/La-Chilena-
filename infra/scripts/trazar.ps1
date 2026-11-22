@@ -1,4 +1,4 @@
-param(
+﻿param(
     [string]$CorrelationId,
     [switch]$Ultimo,
     [string]$Ruta = "S15"
@@ -30,7 +30,10 @@ foreach ($section in $sections) {
         $json = $entry.Line.Substring($entry.Line.IndexOf("{"))
         $data = $json | ConvertFrom-Json
         $fields = $data.PSObject.Properties | Where-Object { $_.Name -notin @("ts", "level", "service", "correlationId", "msg") } |
-            ForEach-Object { "{0}={1}" -f $_.Name, (($_.Value | ConvertTo-Json -Compress) -replace '^"|"$', '') }
+            ForEach-Object {
+                $value = if ($null -eq $_.Value) { "-" } else { ($_.Value | ConvertTo-Json -Compress) -replace '^"|"$', '' }
+                "{0}={1}" -f $_.Name, $value
+            }
         Write-Host ("  {0,-22} {1}" -f $data.msg, ($fields -join "  "))
     }
 }
