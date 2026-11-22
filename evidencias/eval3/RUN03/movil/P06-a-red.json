@@ -1,0 +1,212 @@
+[
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/auth/session",
+    "estado": 401,
+    "correlationId": "3eab890fc3f5484dab812e1d68f550a3",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": null
+  },
+  {
+    "metodo": "POST",
+    "url": "https://localhost:8443/api/v1/auth/login",
+    "estado": 200,
+    "correlationId": "1ec59a508c7a434097c3aae100614104",
+    "idempotencyKey": null,
+    "cuerpoEnviado": {
+      "email": "constanza@gmail.com",
+      "password": "[oculto]"
+    },
+    "respuesta": null
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/auth/session",
+    "estado": 200,
+    "correlationId": "7f27e079aee844a89ba731a25aefb34e",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": null
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/products",
+    "estado": 200,
+    "correlationId": "308ed862a2e649109f89e91d0e0fde18",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": null
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/auth/session",
+    "estado": 200,
+    "correlationId": "94e6bd76391742f3998f90daf5cbeddf",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": null
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/products",
+    "estado": 200,
+    "correlationId": "27d8d951d9d44ab4b1e0a65c3c4b2489",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": null
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/auth/session",
+    "estado": 200,
+    "correlationId": "8d6ee77c47e444238830c560a9a29d94",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": {
+      "user": {
+        "id": "c-demo-01",
+        "name": "Constanza Rivas",
+        "role": "cliente"
+      },
+      "mustChangePassword": "[oculto]",
+      "csrfToken": "[oculto]",
+      "expiresAt": "2026-11-22T00:18:46Z"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/products",
+    "estado": 200,
+    "correlationId": "2c08c7a4318c433280e136945c2ca814",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": {
+      "items": [
+        {
+          "id": "p-0001",
+          "name": "Empanada de pino",
+          "category": "horno",
+          "price": 2500,
+          "finalPrice": 2500,
+          "promotion": null,
+          "description": "Carne molida, cebolla, huevo duro, aceituna y pasas. La clásica chilena.",
+          "available": true
+        },
+        {
+          "id": "p-0002",
+          "name": "Empanada de queso",
+          "category": "horno",
+          "price": 2200,
+          "finalPrice": 1870,
+          "promotion": {
+            "id": "pr-0002",
+            "name": "15% en empanadas de queso",
+            "discountPercent": 15
+          },
+          "description": "Queso gauda derretido, horneada hasta dorar.",
+          "available": true
+        },
+        {
+          "id": "p-0003",
+          "name": "Empanada napolitana",
+          "category": "horno",
+          "price": 2800,
+          "finalPrice": 2800,
+          "promotion": null,
+          "description": "Jamón, queso, tomate y orégano.",
+          "available": false
+        },
+        {
+          "id": "p-0004",
+          "name": "Empanada de carne",
+          "category": "frita",
+          "price": 3500,
+          "finalPrice": 3150,
+          "promotion": {
+            "id": "pr-0001",
+            "name": "10% en empanadas de carne",
+            "discountPercent": 10
+          },
+          "description": "Rellena con carne molida, cebolla y ajo, frita al momento.",
+          "available": true
+        },
+        {
+          "id": "p-0005",
+          "name": "Empanada de camarón",
+          "category": "frita",
+          "price": 3500,
+          "finalPrice": 3500,
+          "promotion": null,
+          "description": "Camarón, queso, cebolla y pimentón.",
+          "available": true
+        },
+        {
+          "id": "p-0006",
+          "name": "Empanada de mariscos",
+          "category": "frita",
+          "price": 3900,
+          "finalPrice": 3900,
+          "promotion": null,
+          "description": "Mezcla de mariscos salteados con salsa verde.",
+          "available": true
+        },
+        {
+          "id": "p-0007",
+          "name": "Mote con huesillo",
+          "category": "bebida",
+          "price": 1800,
+          "finalPrice": 1800,
+          "promotion": null,
+          "description": "Bebida tradicional bien helada.",
+          "available": true
+        },
+        {
+          "id": "p-0008",
+          "name": "Bebida 350ml",
+          "category": "bebida",
+          "price": 1200,
+          "finalPrice": 1200,
+          "promotion": null,
+          "description": "A elección: Coca-Cola, Sprite o Fanta.",
+          "available": true
+        }
+      ]
+    }
+  },
+  {
+    "metodo": "POST",
+    "url": "https://localhost:8443/api/v1/orders",
+    "estado": 200,
+    "correlationId": "73b4e12c44f14c95b77e68e543dc4b63",
+    "idempotencyKey": "68e669e157ff4f6e93be13c8950bf156",
+    "cuerpoEnviado": {
+      "items": [
+        {
+          "productId": "p-0007",
+          "quantity": 1
+        }
+      ],
+      "paymentMethod": "deposito"
+    },
+    "respuesta": {
+      "id": "ORD-2026-1122-0007",
+      "status": "pendiente_pago",
+      "items": [
+        {
+          "productId": "p-0007",
+          "name": "Mote con huesillo",
+          "unitPrice": 1800,
+          "quantity": 1
+        }
+      ],
+      "total": 1800,
+      "payment": {
+        "method": "deposito",
+        "status": "pendiente",
+        "instructions": "Realiza el depósito de $1.800 y presenta el comprobante al cajero"
+      },
+      "createdAt": "2026-11-22T00:03:47.794Z"
+    }
+  }
+]

@@ -1,0 +1,65 @@
+[
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/auth/session",
+    "estado": 401,
+    "correlationId": "b646914e501144dd8c4c63267d7df132",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": null
+  },
+  {
+    "metodo": "POST",
+    "url": "https://localhost:8443/api/v1/auth/login",
+    "estado": 200,
+    "correlationId": "c4b5c6d9f5744b00aa6dbb2a51333436",
+    "idempotencyKey": null,
+    "cuerpoEnviado": {
+      "email": "constanza@gmail.com",
+      "password": "[oculto]"
+    },
+    "respuesta": null
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/auth/session",
+    "estado": 200,
+    "correlationId": "385120b00d5c466ebf611c207e5c8946",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": null
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/products",
+    "estado": 200,
+    "correlationId": "cc3c4cbd48a84407a979f3bdee7b266e",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": null
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/auth/session",
+    "estado": 401,
+    "correlationId": "8804cc8e3a4e4ff3afaae6421a2e1214",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": null
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/auth/session",
+    "estado": 401,
+    "correlationId": "b86fd7099b4f4802bc49a21f5efe11c4",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": {
+      "error": {
+        "code": "UNAUTHENTICATED",
+        "message": "Se requiere una sesión válida",
+        "correlationId": "b86fd7099b4f4802bc49a21f5efe11c4"
+      }
+    }
+  }
+]

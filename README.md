@@ -13,6 +13,18 @@ Aplicación web responsiva y arquitectura backend distribuida para **La Chilena*
   - **GraphQL Gateway Privado:** Node.js 22 LTS + Express 4.22 + Apollo Server 3 + DataLoader (`graphql`), las mismas bibliotecas GraphQL vistas en el curso.
   - **Persistencia y Gestión de Secretos:** MongoDB 7 (con usuarios y credenciales aislados por base de datos), HashiCorp Vault 1.17 (KV v2 con políticas de mínimo privilegio por servicio) y Mailpit (servidor SMTP/API local para recepción verificable de boletas y claves temporales).
 
+## Evaluación 3 — Integración Frontend–Backend y Validación Basada en Evidencias
+
+El expediente completo está en [`validacion/`](validacion/README.md). Ahí se encuentran la línea base, el inventario de flujos con su riesgo, los criterios y fichas de prueba (versionados antes de ejecutar), la bitácora de integración con un commit por incremento, el registro de ejecuciones, el índice de evidencias, las incidencias, los indicadores y las conclusiones.
+
+| Punto | Resumen |
+|---|---|
+| Versión inicial y final | `v3.0-base` (`3c69ea7`), la versión integrada entregada en la Unidad 2, y `v3.0` (`96622f8`), la versión evaluada. |
+| Cambio de arquitectura | El frontend pasa a su propio contenedor (`frontend`, nginx, `https://localhost:8080`) y llama al API Gateway en `https://localhost:8443` con CORS restringido a ese origen y cookie `__Host-sid` con `credentials: 'include'`. **Motivo:** separar el componente frontend del API Gateway, para poder verificar en el navegador que la pantalla llama al gateway, y aislar el servidor de las pantallas del enrutamiento de la API. |
+| Trazabilidad | Cada solicitud recibe un `X-Correlation-Id`, que aparece en los logs del gateway (`auth_validation`, `route_forwarded`), de `auth` (`session_validation`), de cada servicio (`service_call_verified` contra Vault, `identity_accepted`) y de cada acceso a MongoDB (`db_read`, `db_write`). `infra/scripts/trazar.ps1` muestra esa secuencia por contenedor. |
+| Recorridos críticos | Catálogo (lectura), pedido con confirmación de pago (cambio de estado), Mis pedidos por GraphQL (acceso protegido y agregación); 12 pruebas con éxito, rechazo, fallo y recuperación. |
+| Resultado | `v3.0`: 48/48 ejecuciones de recorridos críticos aprobadas (2 ejecuciones independientes × escritorio y móvil emulado) y regresión completa aprobada. Se registraron y corrigieron 3 incidencias (`INC-01` a `INC-03`). Logro demostrado: 60 % de los requisitos con criterio propio; el resto queda parcialmente demostrado por regresión. |
+
 ## Resumen de Avances y Brechas Resueltas
 
 El trabajo partió del frontend estático responsivo (`la-chilena-MGallardo`), donde las operaciones se simulaban en `localStorage`, y de la base de servicios del backend. Para completar la Evaluación 2 de punta a punta se realizaron los siguientes avances:
@@ -53,17 +65,17 @@ python infra/scripts/make_env.py
 docker compose up -d --build --wait
 ```
 
-Abre `https://localhost:8443` (acepta la advertencia del certificado local) e ingresa con una de las cuentas de demostración del Módulo 10. Los correos (claves temporales y boletas) llegan a Mailpit en `http://localhost:8025`. Para detener: `docker compose down`. El procedimiento completo, las pruebas y la solución de problemas están en el Módulo 10.
+Abre una vez `https://localhost:8443/api/v1/products` y acepta la advertencia del certificado local (o importa la CA, ver Módulo 10). Luego abre el frontend en `https://localhost:8080`, acepta también su advertencia e ingresa con una de las cuentas de demostración del Módulo 10. Los correos (claves temporales y boletas) llegan a Mailpit en `http://localhost:8025`. Para detener: `docker compose down`. El procedimiento completo, las pruebas y la solución de problemas están en el Módulo 10.
 
 ## Estructura del Proyecto y Guía del Código
 
 ```text
 la-chilena/
-├── docker-compose.yml        Despliegue de los 13 servicios, redes public/private y volúmenes
+├── docker-compose.yml        Despliegue de los 14 servicios, redes public/private y volúmenes
 ├── requirements.txt          Dependencias Python versionadas (todas las imágenes de servicios)
 ├── common/lachilena_common/  Biblioteca compartida por los servicios Python
 ├── services/
-│   ├── gateway/              API Gateway: rutas permitidas, sesión, CSRF, límites y estáticos
+│   ├── gateway/              API Gateway: rutas permitidas, sesión, CSRF, CORS y límites
 │   ├── auth/                 Identidad, contraseñas, sesiones y cuentas del personal
 │   ├── clients/              Padrón de clientes y verificación de correos
 │   ├── inventory/            Catálogo, disponibilidad, promociones y precios finales
@@ -73,7 +85,8 @@ la-chilena/
 │   ├── graphql/              GraphQL Gateway privado (Node.js + Apollo + DataLoader)
 │   ├── servipag-sim/         Adaptador de prueba del proveedor de pagos
 │   └── mailcheck-sim/        Adaptador de prueba del validador de correos
-├── frontend/                 12 pantallas HTML + assets/js (api.js, auth.js, data.js, profile.js)
+├── frontend/                 12 pantallas HTML + assets/js (config.js, api.js, auth.js, data.js, profile.js), servidas por nginx
+├── validacion/               Expediente de la Evaluación 3 (línea base, protocolo, ejecuciones, incidencias, resultados)
 ├── infra/
 │   ├── certs/gen-certs.sh    CA interna y un certificado TLS por servicio
 │   ├── vault/init.sh         Carga de secretos, políticas de solo lectura y tokens por servicio
@@ -164,7 +177,8 @@ Todos los servicios Python siguen el mismo orden, así que leer uno sirve para l
 
 | Servicio | Dirección | Notas |
 |---|---|---|
-| API Gateway y frontend | `https://localhost:8443` | Único punto de entrada de la aplicación. |
+| Frontend (nginx) | `https://localhost:8080` | Pantallas de la aplicación. |
+| API Gateway | `https://localhost:8443/api/v1` | Único punto de entrada a la API; acepta CORS solo desde `https://localhost:8080`. |
 | Mailpit (interfaz web) | `http://localhost:8025` | Solo en `127.0.0.1`; para revisar correos de prueba. |
 | Resto de servicios, Vault y MongoDB | Sin puerto publicado | Solo accesibles dentro de la red `private`. |
 
@@ -1465,7 +1479,8 @@ flowchart TB
     end
 
     subgraph PublicNet ["Red Docker: public"]
-        GW["API Gateway (:8443 HTTPS)<br/>Estáticos + Enrutamiento + Rate Limit + CSRF"]
+        FE["Frontend nginx (:8080 HTTPS)<br/>Pantallas y config.js"]
+        GW["API Gateway (:8443 HTTPS)<br/>CORS + Enrutamiento + Rate Limit + CSRF"]
         MP["Mailpit (:8025 Web UI / :1025 SMTP)"]
     end
 
@@ -1483,7 +1498,8 @@ flowchart TB
         MONGO[("MongoDB (:27017)<br/>Bases y usuarios aislados:<br/>auth, clients, inventory, orders, payments")]
     end
 
-    Browser <-->|"HTTPS :8443"| GW
+    Browser <-->|"HTTPS :8080 (pantallas)"| FE
+    Browser <-->|"HTTPS :8443 (API, CORS)"| GW
     GW -->|"POST /introspect, /login, /logout"| AUTH
     GW -->|"REST + Identidad propagada"| CLIENTS
     GW -->|"REST + Identidad propagada"| INV
@@ -1610,7 +1626,7 @@ sequenceDiagram
 ### Decisión de Gateways y Separación
 
 Se implementan **dos gateways con responsabilidades diferenciadas**:
-1. **Un único API Gateway externo (`gateway:8443`):** Es el único contenedor conectado simultáneamente a la red `public` (puerto `8443` HTTPS) y a la red interna `private`. Centraliza la terminación TLS hacia el navegador, la entrega de archivos estáticos del mismo origen (`SameSite=Strict`), la introspección de sesiones contra `auth`, la validación de origen y CSRF, el límite de solicitudes por IP (`RateLimiter`) y el enrutamiento por lista blanca (`ROUTES`). No se requiere un segundo gateway externo porque todos los clientes (escritorio y móvil) comparten las mismas políticas transversales de borde.
+1. **Un único API Gateway externo (`gateway:8443`):** Es el único contenedor conectado simultáneamente a la red `public` (puerto `8443` HTTPS) y a la red interna `private`. Centraliza la terminación TLS de la API, el CORS restringido al origen del frontend (`https://localhost:8080`, mismo sitio para la cookie `SameSite=Strict`), la introspección de sesiones contra `auth`, la validación de origen y CSRF, el límite de solicitudes por IP (`RateLimiter`) y el enrutamiento por lista blanca (`ROUTES`). No se requiere un segundo gateway externo porque todos los clientes (escritorio y móvil) comparten las mismas políticas transversales de borde.
 2. **Un GraphQL Gateway interno (`graphql:8700`):** Reside exclusivamente en la red `private` y solo acepta solicitudes autenticadas provenientes del API Gateway (`accept_api-gateway`). Su función no es exponer otra frontera pública, sino orquestar agregaciones de lectura entre `orders`, `inventory` y `payments` aplicando límites de profundidad, costo y autorización por campo.
 
 ### Diagrama UML de Clases del API Gateway y GraphQL Gateway
@@ -1752,7 +1768,7 @@ Las líneas con rombo (`*--`) son relaciones estructurales: el gateway posee sus
 
 - **Recorrido de una solicitud autorizada (`POST /api/v1/orders` por un cliente):**
   1. El navegador envía la solicitud HTTPS al puerto `8443` con la cookie `__Host-sid`, la cabecera `X-CSRF-Token` y `Idempotency-Key`.
-  2. `gateway` verifica la ruta `S15` en `ROUTES`, comprueba la cuota de `RateLimiter` (`default`: 600 req/min), verifica que `Origin` coincida con `https://localhost:8443` y valida el tamaño y tipo JSON del cuerpo (`<= 16 KB`).
+  2. `gateway` verifica la ruta `S15` en `ROUTES`, comprueba la cuota de `RateLimiter` (`default`: 600 req/min), verifica que `Origin` coincida con `https://localhost:8080` y valida el tamaño y tipo JSON del cuerpo (`<= 16 KB`).
   3. `gateway` invoca a `auth` (`POST https://auth:8100/introspect`) presentando su credencial `GW_AUTH_SECRET`. `auth` verifica que el hash SHA-256 del token exista en `sessions`, no haya expirado y que el token CSRF coincida con `HMAC(csrf_key, token)`.
   4. `gateway` comprueba que `mustChangePassword` sea `false` y que el rol devuelto por `auth` incluya `cliente`. Descarta cualquier cabecera `X-Authenticated-*` enviada desde afuera y construye nuevas cabeceras verificadas: `X-Service-Credential: <GW_ORDERS_SECRET>`, `X-Authenticated-User: <user_id>`, `X-Authenticated-Roles: cliente` y `X-Correlation-Id`.
   5. `orders` valida primero `X-Service-Credential` contra su secreto `accept_api-gateway` leído de Vault, verifica el rol `cliente`, consulta a `clients` e `inventory` con sus propias credenciales de servicio y persiste el pedido.
@@ -2084,7 +2100,7 @@ Consumo durante toda la prueba (muestreo de `docker stats` cada ~3 s; 100 % equi
 # 1. Generar el archivo .env con secretos aleatorios para Vault y MongoDB
 python3 infra/scripts/make_env.py
 
-# 2. Construir y levantar toda la arquitectura (13 contenedores de larga duración más `certs` y `vault-init`, que terminan al inicializar)
+# 2. Construir y levantar toda la arquitectura (14 contenedores de larga duración más `certs` y `vault-init`, que terminan al inicializar)
 docker compose up -d --build
 
 # 3. Verificar que todos los servicios estén en estado healthy (y certs/vault-init en exited 0)
@@ -2093,19 +2109,20 @@ docker compose ps
 
 En Windows se requiere Docker Desktop con WSL 2; en PowerShell el primer paso es `python infra/scripts/make_env.py`. Para detener el sistema conservando los datos se usa `docker compose down`; para partir desde cero (por ejemplo, tras regenerar `.env`, ya que MongoDB crea sus usuarios solo en el primer arranque del volumen) se usa `docker compose down -v`.
 
-El sistema publica el frontend y el API Gateway en **`https://localhost:8443`** y la interfaz web de **Mailpit** (donde llegan las boletas electrónicas y las claves temporales) en **`http://localhost:8025`**.
+El sistema publica el frontend en **`https://localhost:8080`**, el API Gateway en **`https://localhost:8443`** y la interfaz web de **Mailpit** (donde llegan las boletas electrónicas y las claves temporales) en **`http://localhost:8025`**.
 
 Si deseas importar en tu navegador el certificado de la autoridad certificadora local para evitar la advertencia de certificado autofirmado:
 
 ```bash
-docker run --rm -v la-chilena_pki:/certs alpine cat /certs/ca.crt > ca.crt
+docker compose cp gateway:/certs/ca.crt ca.crt
+certutil -user -addstore Root ca.crt   # Windows: confía en la CA solo para tu usuario; se quita con certutil -user -delstore Root la-chilena-dev-ca
 ```
 
 ### 2. Cuentas de Demostración Precargadas (`SEED_DEMO_DATA=true`)
 
 Los datos de demostración (cuentas, catálogo, promociones y pedidos de muestra) se cargan solo cuando no existen. Todo lo que se cree, modifique, archive o desactive desde las pantallas queda guardado en MongoDB (volumen `mongo-data`) y se mantiene entre reinicios. Para volver al estado inicial: `docker compose down -v` y `docker compose up -d --build --wait`.
 
-Al iniciar el sistema quedan disponibles de inmediato las siguientes cuentas para probar todos los flujos desde el navegador en `https://localhost:8443`:
+Al iniciar el sistema quedan disponibles de inmediato las siguientes cuentas para probar todos los flujos desde el navegador en `https://localhost:8080`:
 
 La columna Contraseña indica la variable del `.env` que contiene la clave de cada cuenta; `make_env.py` las genera al azar en cada instalación.
 
@@ -2155,7 +2172,7 @@ docker compose run --rm tests python loadtest.py 60
 ```
 
 #### Pruebas de interfaz con Playwright (`tests/ui.py`)
-Recorren los flujos de cada rol en Chromium (escritorio y móvil), fallan ante cualquier error de JavaScript y guardan capturas en `evidencias/capturas/`. El contenedor comparte la red del gateway para navegar en `https://localhost:8443`, el único origen permitido.
+Recorren los flujos de cada rol en Chromium (escritorio y móvil), fallan ante cualquier error de JavaScript y guardan capturas en `evidencias/capturas/`. El contenedor se conecta a la red `public` y reenvía `localhost:8080` y `localhost:8443` a los contenedores `frontend` y `gateway` (`tests/browser_net.py`), de modo que el navegador usa los mismos orígenes que un usuario.
 ```bash
 docker compose --profile tests build ui-tests
 docker compose --profile tests run --rm ui-tests

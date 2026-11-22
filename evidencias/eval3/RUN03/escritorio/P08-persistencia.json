@@ -1,0 +1,5 @@
+{
+  "pedido": "{\"_id\":\"ORD-2026-1122-0005\",\"status\":\"pendiente_pago\",\"paymentMethod\":\"deposito\",\"total\":1870,\"idempotencyKey\":\"e6f01ce41c1242f5ab395ed8a4cc2c6d\",\"createdAt\":{\"$date\":\"2026-11-22T00:03:29.897Z\"},\"history\":[{\"status\":\"pendiente_pago\"}]}",
+  "cobro": "{\"orderId\":\"ORD-2026-1122-0005\",\"method\":\"deposito\",\"amount\":1870,\"status\":\"pendiente\"}",
+  "boleta": "null"
+}

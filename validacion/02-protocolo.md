@@ -181,3 +181,4 @@ Se ejecutan después de cada incremento y en la versión final, antes de dar por
 |---|---|---|---|---|
 | 0.9 | 2026-11-21 | Ensayo de la herramienta en escritorio (resultados descartados, no son ejecuciones) | Comprobar el script antes de ejecutar: en `P09` la etiqueta de `pagado` en la interfaz es "Pago confirmado", y en `P11` el rechazo llega con HTTP `400` | Ninguna; el ensayo no se cuenta |
 | 1.0 | 2026-11-21 | Versión inicial | — | — |
+| 1.1 | 2026-11-21 | La herramienta calcula la versión sin considerar los registros de `validacion/` y `evidencias/` | `RUN03` quedó marcada `dirty` por los CSV que escribió `RUN02`, sin cambios de código | Ninguna: no cambia criterios ni procedimientos |

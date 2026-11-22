@@ -36,8 +36,10 @@ def set_multiplier(value):
 
 
 def version():
-    return subprocess.run(["git", "describe", "--tags", "--always", "--dirty"], cwd=ROOT, text=True,
-                          capture_output=True).stdout.strip() or "sin-version"
+    described = subprocess.run(["git", "describe", "--tags", "--always"], cwd=ROOT, text=True,
+                               capture_output=True).stdout.strip() or "sin-version"
+    changed = subprocess.run(["git", "diff", "--quiet", "HEAD", "--", ".", ":!validacion", ":!evidencias"], cwd=ROOT)
+    return described + ("-dirty" if changed.returncode else "")
 
 
 def mongo(env, script):

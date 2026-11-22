@@ -1,0 +1,666 @@
+{
+  "P01": {
+    "prueba": "P01",
+    "flujo": "F01",
+    "criterio": "CA01",
+    "esperado": "El catálogo muestra los productos que entrega inventory, con el precio final calculado por el servidor.",
+    "ejecucion": "RUN03",
+    "viewport": "movil",
+    "dimensiones": {
+      "width": 390,
+      "height": 844
+    },
+    "emulado": true,
+    "navegador": "Chromium 131.0.6778.33 (Playwright)",
+    "version": "v3.0-dirty",
+    "ejecutor": "Playwright automático, iniciado por Maximiliano Gallardo",
+    "inicio": "2026-11-21T21:03:31-03:00",
+    "fases": [
+      {
+        "fase": "normal",
+        "inicio": "2026-11-21T21:03:31-03:00",
+        "fin": "2026-11-21T21:03:33-03:00",
+        "resultado": "aprobada",
+        "motivo": ""
+      }
+    ],
+    "capturas": [
+      "P01-a-catalogo.png"
+    ],
+    "red": [
+      "P01-a-red.json"
+    ],
+    "correlationIds": [
+      "1f58ec5fa1dd495fa7dce473ba902aec",
+      "c8342f7cb138434cab23ac1ae4171f10"
+    ],
+    "observado": [
+      "8 productos en pantalla y en la respuesta; queso a $1.870 en ambos."
+    ],
+    "fin": "2026-11-21T21:03:33-03:00",
+    "resultado": "aprobada",
+    "motivo": "",
+    "trazas": "P01-trazas.log"
+  },
+  "P02": {
+    "prueba": "P02",
+    "flujo": "F01",
+    "criterio": "CA02",
+    "esperado": "Un producto no disponible no se puede agregar y la promoción para registrados solo aplica con sesión de cliente.",
+    "ejecucion": "RUN03",
+    "viewport": "movil",
+    "dimensiones": {
+      "width": 390,
+      "height": 844
+    },
+    "emulado": true,
+    "navegador": "Chromium 131.0.6778.33 (Playwright)",
+    "version": "v3.0-dirty",
+    "ejecutor": "Playwright automático, iniciado por Maximiliano Gallardo",
+    "inicio": "2026-11-21T21:03:33-03:00",
+    "fases": [
+      {
+        "fase": "normal",
+        "inicio": "2026-11-21T21:03:33-03:00",
+        "fin": "2026-11-21T21:03:36-03:00",
+        "resultado": "aprobada",
+        "motivo": ""
+      }
+    ],
+    "capturas": [
+      "P02-a-visitante.png",
+      "P02-b-cliente.png"
+    ],
+    "red": [
+      "P02-a-red.json",
+      "P02-b-red.json"
+    ],
+    "correlationIds": [
+      "d171ae66b4ea452486bd3650b005acb5",
+      "26c96bb0aa714d048baeca7da7733be5",
+      "2a0efe3f486a449ebf4dddcbc97227df",
+      "6eb4f1c30745492091b3991b51b01db2",
+      "e975c1055afa40d8be54898357687e6c",
+      "81c31182aacb4edd95e6c39139fd446a",
+      "fab44a289be541a2872e062b491d7f4e",
+      "9b9b7fe0f3bf450b8b07b60ea7713c2b"
+    ],
+    "observado": [
+      "Napolitana con botón deshabilitado; carne a $3500 para visitante y $3150 para cliente."
+    ],
+    "fin": "2026-11-21T21:03:36-03:00",
+    "resultado": "aprobada",
+    "motivo": "",
+    "trazas": "P02-trazas.log"
+  },
+  "P04": {
+    "prueba": "P04",
+    "flujo": "F04",
+    "criterio": "CA04",
+    "esperado": "El cliente confirma un pedido desde el carrito; la pantalla muestra el número y el total que calcula el servidor, y el pedido se lee igual desde una sesión nueva.",
+    "ejecucion": "RUN03",
+    "viewport": "movil",
+    "dimensiones": {
+      "width": 390,
+      "height": 844
+    },
+    "emulado": true,
+    "navegador": "Chromium 131.0.6778.33 (Playwright)",
+    "version": "v3.0-dirty",
+    "ejecutor": "Playwright automático, iniciado por Maximiliano Gallardo",
+    "inicio": "2026-11-21T21:03:36-03:00",
+    "fases": [
+      {
+        "fase": "normal",
+        "inicio": "2026-11-21T21:03:36-03:00",
+        "fin": "2026-11-21T21:03:41-03:00",
+        "resultado": "aprobada",
+        "motivo": ""
+      }
+    ],
+    "capturas": [
+      "P04-a-carrito.png",
+      "P04-a-pedido-creado.png"
+    ],
+    "red": [
+      "P04-a-red.json",
+      "P04-b-red.json"
+    ],
+    "correlationIds": [
+      "1c0c2a3b53ea416ea34158714d936c00",
+      "6fbc9d9b283049aeb917134e8b02d8d6",
+      "9f3dfac98e9640babf3c631730ff23b8",
+      "212610e8c56a42839c60ee25ad5bf33a",
+      "298bc2a1775d4899a8a0905510ec5a12",
+      "a7a6d3eb18bf4653ab7604280ffff14e",
+      "0d324332897c4eeca3b70487c7942761",
+      "089c0d330b0e40eeacbc963473f046be",
+      "d8219ee8cd0447fab9dc0bc120ea58bf",
+      "a8bd23bbd5664d55919c4c4206c0373b",
+      "5920aadf6c4c4972be7371d4519ba97b",
+      "d4833aa4716e493b9f63216c8373a5df",
+      "06e106cd7bde4c3b840bd73775125b37",
+      "c248507ae4dd429aad5b5f3b5e873d99"
+    ],
+    "observado": [
+      "Pedido ORD-2026-1122-0006 por $8.150; lectura desde una sesión nueva: pendiente_pago por $8150."
+    ],
+    "pedido": "ORD-2026-1122-0006",
+    "fin": "2026-11-21T21:03:41-03:00",
+    "resultado": "aprobada",
+    "motivo": "",
+    "trazas": "P04-trazas.log",
+    "persistencia": "P04-persistencia.json"
+  },
+  "P05": {
+    "prueba": "P05",
+    "flujo": "F09",
+    "criterio": "CA05",
+    "esperado": "El cajero confirma el pago del pedido; la pantalla muestra la boleta con IVA y el pedido queda pagado para el cliente.",
+    "ejecucion": "RUN03",
+    "viewport": "movil",
+    "dimensiones": {
+      "width": 390,
+      "height": 844
+    },
+    "emulado": true,
+    "navegador": "Chromium 131.0.6778.33 (Playwright)",
+    "version": "v3.0-dirty",
+    "ejecutor": "Playwright automático, iniciado por Maximiliano Gallardo",
+    "inicio": "2026-11-21T21:03:41-03:00",
+    "fases": [
+      {
+        "fase": "normal",
+        "inicio": "2026-11-21T21:03:41-03:00",
+        "fin": "2026-11-21T21:03:45-03:00",
+        "resultado": "aprobada",
+        "motivo": ""
+      }
+    ],
+    "capturas": [
+      "P05-a-confirmar.png",
+      "P05-a-boleta.png"
+    ],
+    "red": [
+      "P05-a-red.json",
+      "P05-b-red.json"
+    ],
+    "correlationIds": [
+      "29269c129b364ef7ae4119846a524d60",
+      "9a0ae1e941a34f96b59fff96c1c16ce9",
+      "59c267ad4f9a41c3860e7a19fe60d179",
+      "6099a83a94e64dd1b36cd7a93667c9f6",
+      "c12d93f7f8344eb187b2eca7fbf6ec3d",
+      "fd398a6a5b9f4736910adf8c6e142c65",
+      "fc002e92422945cc9d62afb0e76694e9",
+      "bd329f05b2b84550a944d013c5510e64",
+      "0db3227fcc9f490e8b81f81c5c053820",
+      "8c6939132f1548568cb612fa7369c5b1",
+      "933230362b6d496eb1e16cfbe86bee45",
+      "a3437fb5f01f45dd9a6e99e072e89784",
+      "70aa4ee265e4421daf01683142529f1e",
+      "a08013ca68ca4905b5d65cb57e6d6d11",
+      "11eb50af8b4b4c0b84f26fa2c07de91f",
+      "48e272b9e8064c69b9d6263930abc2d4"
+    ],
+    "observado": [
+      "Boleta BOL-000003 por $8150; el cliente ve el pedido pagado."
+    ],
+    "pedido": "ORD-2026-1122-0006",
+    "fin": "2026-11-21T21:03:45-03:00",
+    "resultado": "aprobada",
+    "motivo": "",
+    "trazas": "P05-trazas.log",
+    "persistencia": "P05-persistencia.json"
+  },
+  "P06": {
+    "prueba": "P06",
+    "flujo": "F04",
+    "criterio": "CA06",
+    "esperado": "Si la respuesta de creación se pierde y el cliente reintenta, el servidor devuelve el mismo pedido y no crea otro.",
+    "ejecucion": "RUN03",
+    "viewport": "movil",
+    "dimensiones": {
+      "width": 390,
+      "height": 844
+    },
+    "emulado": true,
+    "navegador": "Chromium 131.0.6778.33 (Playwright)",
+    "version": "v3.0-dirty",
+    "ejecutor": "Playwright automático, iniciado por Maximiliano Gallardo",
+    "inicio": "2026-11-21T21:03:45-03:00",
+    "fases": [
+      {
+        "fase": "normal",
+        "inicio": "2026-11-21T21:03:45-03:00",
+        "fin": "2026-11-21T21:03:49-03:00",
+        "resultado": "aprobada",
+        "motivo": ""
+      }
+    ],
+    "capturas": [
+      "P06-a-respuesta-perdida.png",
+      "P06-a-reintento.png"
+    ],
+    "red": [
+      "P06-a-red.json"
+    ],
+    "correlationIds": [
+      "3eab890fc3f5484dab812e1d68f550a3",
+      "1ec59a508c7a434097c3aae100614104",
+      "7f27e079aee844a89ba731a25aefb34e",
+      "308ed862a2e649109f89e91d0e0fde18",
+      "94e6bd76391742f3998f90daf5cbeddf",
+      "27d8d951d9d44ab4b1e0a65c3c4b2489",
+      "8d6ee77c47e444238830c560a9a29d94",
+      "2c08c7a4318c433280e136945c2ca814",
+      "73b4e12c44f14c95b77e68e543dc4b63"
+    ],
+    "observado": [
+      "Primera respuesta cortada tras crear ORD-2026-1122-0007; el reintento con la misma llave respondió 200 con el mismo pedido y Mis pedidos lo lista una vez."
+    ],
+    "pedido": "ORD-2026-1122-0007",
+    "idempotencyKey": "68e669e157ff4f6e93be13c8950bf156",
+    "fin": "2026-11-21T21:03:49-03:00",
+    "resultado": "aprobada",
+    "motivo": "",
+    "trazas": "P06-trazas.log",
+    "persistencia": "P06-persistencia.json"
+  },
+  "P07": {
+    "prueba": "P07",
+    "flujo": "F09",
+    "criterio": "CA07",
+    "esperado": "Un cliente no puede abrir la caja ni confirmar pagos; el pedido no cambia de estado.",
+    "ejecucion": "RUN03",
+    "viewport": "movil",
+    "dimensiones": {
+      "width": 390,
+      "height": 844
+    },
+    "emulado": true,
+    "navegador": "Chromium 131.0.6778.33 (Playwright)",
+    "version": "v3.0-dirty",
+    "ejecutor": "Playwright automático, iniciado por Maximiliano Gallardo",
+    "inicio": "2026-11-21T21:03:49-03:00",
+    "fases": [
+      {
+        "fase": "normal",
+        "inicio": "2026-11-21T21:03:49-03:00",
+        "fin": "2026-11-21T21:03:53-03:00",
+        "resultado": "aprobada",
+        "motivo": ""
+      }
+    ],
+    "capturas": [
+      "P07-a-ventas-con-cliente.png"
+    ],
+    "red": [
+      "P07-a-red.json"
+    ],
+    "correlationIds": [
+      "5e49c20256824246a9c578c7152134b6",
+      "9956c0530fab41f68b0dd82ea32ddc31",
+      "f73810e311fe47d89c3704f09ebdbc27",
+      "c0d73e26ce6b4291bde4f3278a35a354",
+      "d37aeac769a145299c1574c59c80ee4e",
+      "064b01a59ec34102b1818deee6aeac16",
+      "f3eafabaff1c4a3bbae5257a0afea7dd",
+      "cbd3045a15654fdc96dc3fbe55931c65",
+      "15c526ac2ca542338256d77e11ff2075",
+      "bcc4b634d5cf400e98d0e5a978f50f36",
+      "16b9211b488f49fa8e6b9f7d0b7fe5e6",
+      "1154b360d2f94c9290bcc5672f97a4f1",
+      "62e882bd33844ed29d0a7ed90208c15c",
+      "026b30afbcf6483cb0514b1e30bee7dc",
+      "0cfe7efd27064b2ba07e8f2abf0774c7"
+    ],
+    "observado": [
+      "Caja no accesible para el cliente; confirmación rechazada con 403 FORBIDDEN; el pedido sigue pendiente_pago."
+    ],
+    "pedido": "ORD-2026-1122-0008",
+    "fin": "2026-11-21T21:03:53-03:00",
+    "resultado": "aprobada",
+    "motivo": "",
+    "trazas": "P07-trazas.log",
+    "persistencia": "P07-persistencia.json"
+  },
+  "P09": {
+    "prueba": "P09",
+    "flujo": "F05",
+    "criterio": "CA09",
+    "esperado": "Mis pedidos muestra el pedido pagado con el estado y total que entrega GraphQL, combinando orders, inventory y payments, y se mantiene al recargar.",
+    "ejecucion": "RUN03",
+    "viewport": "movil",
+    "dimensiones": {
+      "width": 390,
+      "height": 844
+    },
+    "emulado": true,
+    "navegador": "Chromium 131.0.6778.33 (Playwright)",
+    "version": "v3.0-dirty",
+    "ejecutor": "Playwright automático, iniciado por Maximiliano Gallardo",
+    "inicio": "2026-11-21T21:03:53-03:00",
+    "fases": [
+      {
+        "fase": "normal",
+        "inicio": "2026-11-21T21:03:53-03:00",
+        "fin": "2026-11-21T21:03:56-03:00",
+        "resultado": "aprobada",
+        "motivo": ""
+      }
+    ],
+    "capturas": [
+      "P09-a-listado.png",
+      "P09-a-detalle.png"
+    ],
+    "red": [
+      "P09-a-red.json"
+    ],
+    "correlationIds": [
+      "1512ba3646424cb5abf5cfa57b9a2705",
+      "b2453a114c844889b9868f06676368ae",
+      "70498faa79224760a197020cdc493d2b",
+      "d5bb205bfc9f4f229376039d4d95c5c0",
+      "47472126cd3d43069f6e1c7f6e6a98df",
+      "0ea1c2debce041399eaf652c6368c189",
+      "369774db8d4943e9b918a0dc4ab7a638",
+      "790f97d362014885a8539431184c40b3",
+      "94bd51a029384707a7898210df51c0d1"
+    ],
+    "observado": [
+      "Detalle: estado Pago confirmado, cobro CONFIRMADO, total $8150; el pedido sigue listado tras recargar."
+    ],
+    "pedido": "ORD-2026-1122-0006",
+    "fin": "2026-11-21T21:03:56-03:00",
+    "resultado": "aprobada",
+    "motivo": "",
+    "trazas": "P09-trazas.log",
+    "persistencia": "P09-persistencia.json"
+  },
+  "P10": {
+    "prueba": "P10",
+    "flujo": "F05",
+    "criterio": "CA10",
+    "esperado": "Sin sesión o con sesión expirada se exige ingresar; otro cliente no obtiene datos de un pedido ajeno.",
+    "ejecucion": "RUN03",
+    "viewport": "movil",
+    "dimensiones": {
+      "width": 390,
+      "height": 844
+    },
+    "emulado": true,
+    "navegador": "Chromium 131.0.6778.33 (Playwright)",
+    "version": "v3.0-dirty",
+    "ejecutor": "Playwright automático, iniciado por Maximiliano Gallardo",
+    "inicio": "2026-11-21T21:03:56-03:00",
+    "fases": [
+      {
+        "fase": "normal",
+        "inicio": "2026-11-21T21:03:56-03:00",
+        "fin": "2026-11-21T21:04:01-03:00",
+        "resultado": "aprobada",
+        "motivo": ""
+      }
+    ],
+    "capturas": [
+      "P10-a-sin-sesion.png",
+      "P10-b-sesion-expirada.png"
+    ],
+    "red": [
+      "P10-b-red.json",
+      "P10-c-red.json"
+    ],
+    "correlationIds": [
+      "78895fc2c3eb4c759fc01e4c6ce6c064",
+      "66f14906e1f04eb38dee59094b8019e7",
+      "9d07d413782041afbeacfff721a75c52",
+      "153f3c50c73a406dac83dcf3437ccd58",
+      "6e8595ba42174c74b0c31a2025776164",
+      "13abe74b836f4ceb91d243461b77e2fb",
+      "31ca44bc0fe24d8981da10cee7a1deea",
+      "0450e0e47d224aa19b90eba2bd0d7f9c",
+      "7ec0bd1425b949578df01bcbb418cd2a",
+      "2fb6f97a83e44ba2a65c29cc6e236300",
+      "9c2c5686195742618d30342a51639a8b",
+      "d73f271d6c4f46a5bca02309096b3502",
+      "5b1baf2197c0428c8a8e0b75db5c435a",
+      "aea25e1a6eec48e7b0f8073b837a3031",
+      "9bb2a211d1984dbbaf05b3034a08d0cb",
+      "09df18b56e22403ebb80c3e94cf4c531"
+    ],
+    "observado": [
+      "Sin sesión y con cookie inválida redirige a login; el cliente ajeno recibe FORBIDDEN por GraphQL y 403 por REST, sin datos del pedido."
+    ],
+    "pedido": "ORD-2026-1122-0006",
+    "fin": "2026-11-21T21:04:01-03:00",
+    "resultado": "aprobada",
+    "motivo": "",
+    "trazas": "P10-trazas.log",
+    "persistencia": "P10-persistencia.json"
+  },
+  "P11": {
+    "prueba": "P11",
+    "flujo": "F05",
+    "criterio": "CA11",
+    "esperado": "Una consulta GraphQL que supera el costo máximo configurado se rechaza antes de ejecutarse.",
+    "ejecucion": "RUN03",
+    "viewport": "movil",
+    "dimensiones": {
+      "width": 390,
+      "height": 844
+    },
+    "emulado": true,
+    "navegador": "Chromium 131.0.6778.33 (Playwright)",
+    "version": "v3.0-dirty",
+    "ejecutor": "Playwright automático, iniciado por Maximiliano Gallardo",
+    "inicio": "2026-11-21T21:04:01-03:00",
+    "fases": [
+      {
+        "fase": "normal",
+        "inicio": "2026-11-21T21:04:01-03:00",
+        "fin": "2026-11-21T21:04:03-03:00",
+        "resultado": "aprobada",
+        "motivo": ""
+      }
+    ],
+    "capturas": [],
+    "red": [
+      "P11-a-red.json"
+    ],
+    "correlationIds": [
+      "b7b7807a698348bb8260035f9a233118",
+      "fc0727507120489ab67255ec1d83a2d7",
+      "aa241ce58b8649efb833c5192e0a1f1e",
+      "b3e6d07238ba4dbcaefee60504c10b9b",
+      "02af0ffe49074868b98e7d67eef21ab1",
+      "dde43d62599c414f9312fd60584b0d30",
+      "6e53224070724e9ba95f1246d36a8e90"
+    ],
+    "observado": [
+      "La consulta de 20 pedidos con todos los campos respondió 400 con QUERY_TOO_COSTLY y sin datos."
+    ],
+    "fin": "2026-11-21T21:04:03-03:00",
+    "resultado": "aprobada",
+    "motivo": "",
+    "trazas": "P11-trazas.log"
+  },
+  "P03": {
+    "prueba": "P03",
+    "flujo": "F01",
+    "criterio": "CA03",
+    "esperado": "Con inventory detenido la pantalla muestra un mensaje de servicio no disponible y no un catálogo vacío; al volver el servicio, el catálogo se recupera.",
+    "ejecucion": "RUN03",
+    "viewport": "movil",
+    "dimensiones": {
+      "width": 390,
+      "height": 844
+    },
+    "emulado": true,
+    "navegador": "Chromium 131.0.6778.33 (Playwright)",
+    "version": "v3.0-dirty",
+    "ejecutor": "Playwright automático, iniciado por Maximiliano Gallardo",
+    "inicio": "2026-11-21T21:04:08-03:00",
+    "fases": [
+      {
+        "fase": "sin-inventory",
+        "inicio": "2026-11-21T21:04:08-03:00",
+        "fin": "2026-11-21T21:04:13-03:00",
+        "resultado": "aprobada",
+        "motivo": ""
+      },
+      {
+        "fase": "recuperado",
+        "inicio": "2026-11-21T21:04:52-03:00",
+        "fin": "2026-11-21T21:04:54-03:00",
+        "resultado": "aprobada",
+        "motivo": ""
+      }
+    ],
+    "capturas": [
+      "P03-a-inventory-detenido.png",
+      "P03-b-recuperado.png"
+    ],
+    "red": [
+      "P03-a-red.json",
+      "P03-b-red.json"
+    ],
+    "correlationIds": [
+      "d0a2aafebd504c17a1b07dddfc28e476",
+      "39eef66771df4fa29333e5b4eb4f1561",
+      "df80908dbb7246e5a6ba7418209a8060",
+      "c8142e33ce1046bdb82775c08ebdf52c"
+    ],
+    "observado": [
+      "Mensaje: El servicio no está disponible. Intenta de nuevo. (ref. 39eef66771df4fa29333e5b4eb4f1561)",
+      "Tras levantar inventory, el catálogo vuelve a mostrar los productos."
+    ],
+    "fin": "2026-11-21T21:04:54-03:00",
+    "resultado": "aprobada",
+    "motivo": "",
+    "trazas": "P03-trazas.log"
+  },
+  "P08": {
+    "prueba": "P08",
+    "flujo": "F04",
+    "criterio": "CA08",
+    "esperado": "Con payments detenido, confirmar el pedido muestra un mensaje comprensible y no deja un pedido registrado; al volver el servicio, el pedido se crea.",
+    "ejecucion": "RUN03",
+    "viewport": "movil",
+    "dimensiones": {
+      "width": 390,
+      "height": 844
+    },
+    "emulado": true,
+    "navegador": "Chromium 131.0.6778.33 (Playwright)",
+    "version": "v3.0-dirty",
+    "ejecutor": "Playwright automático, iniciado por Maximiliano Gallardo",
+    "inicio": "2026-11-21T21:04:31-03:00",
+    "fases": [
+      {
+        "fase": "sin-payments",
+        "inicio": "2026-11-21T21:04:31-03:00",
+        "fin": "2026-11-21T21:04:34-03:00",
+        "resultado": "aprobada",
+        "motivo": ""
+      },
+      {
+        "fase": "recuperado",
+        "inicio": "2026-11-21T21:04:54-03:00",
+        "fin": "2026-11-21T21:04:57-03:00",
+        "resultado": "aprobada",
+        "motivo": ""
+      }
+    ],
+    "capturas": [
+      "P08-a-payments-detenido.png",
+      "P08-b-recuperado.png"
+    ],
+    "red": [
+      "P08-a-red.json",
+      "P08-b-red.json"
+    ],
+    "correlationIds": [
+      "5241303b0a594ec0926d4d1b96e97b1c",
+      "148ec4d97b8d45019f66d00aed431293",
+      "a9a86d4515d74e249989804a25182dbe",
+      "e8710a80ca504ca98a751937cd626dca",
+      "6b64aee4dd754726a6d8e43f43f6390f",
+      "b20a85824c3447a3b96e0ecb94c6c952",
+      "b27ee5da12ea465a8ca359155d5e61d2",
+      "0cbe3f24b3a045ad8eebab54fbfe7638",
+      "d5047b3d30864c1a929d39b0dbc6655b",
+      "3442033805cc40358871e6fdf6a1761b",
+      "ef09dadbc5f34c7b89455ef4b41efc9a",
+      "b6f5d009e0d243abbcb5562b00ff1d26",
+      "80b836453192474282487967923ea535",
+      "67465696d97240b78901ee59d6faa4df",
+      "9e519e9b093543d6a4affcdcb10109d5",
+      "cfb82e45ec0a4052a390104696133b7a",
+      "23de94eae06646a5b63c682d0ca159d7",
+      "33aa88dfbda64d0b9cf56403567aba69",
+      "d2ec06017a4b4a1583fcddb6d6fdc3d6",
+      "8f93c0c1204d4db892c994f757fed54f"
+    ],
+    "observado": [
+      "Mensaje: No se pudo confirmar el pedido\n\nEl servicio no está disponible. Intenta de nuevo. (ref. 3442033805cc40358871e6fdf6a1761b); Mis pedidos sin pedidos nuevos.",
+      "Tras levantar payments, el mismo flujo creó ORD-2026-1122-0010."
+    ],
+    "fin": "2026-11-21T21:04:57-03:00",
+    "resultado": "aprobada",
+    "motivo": "",
+    "pedido": "ORD-2026-1122-0010",
+    "trazas": "P08-trazas.log",
+    "persistencia": "P08-persistencia.json"
+  },
+  "P12": {
+    "prueba": "P12",
+    "flujo": "F05",
+    "criterio": "CA12",
+    "esperado": "Con payments detenido, el detalle del pedido indica que el estado del cobro no está disponible y no lo presenta como un dato válido.",
+    "ejecucion": "RUN03",
+    "viewport": "movil",
+    "dimensiones": {
+      "width": 390,
+      "height": 844
+    },
+    "emulado": true,
+    "navegador": "Chromium 131.0.6778.33 (Playwright)",
+    "version": "v3.0-dirty",
+    "ejecutor": "Playwright automático, iniciado por Maximiliano Gallardo",
+    "inicio": "2026-11-21T21:04:34-03:00",
+    "fases": [
+      {
+        "fase": "sin-payments",
+        "inicio": "2026-11-21T21:04:34-03:00",
+        "fin": "2026-11-21T21:04:36-03:00",
+        "resultado": "aprobada",
+        "motivo": ""
+      }
+    ],
+    "capturas": [
+      "P12-a-detalle-sin-payments.png"
+    ],
+    "red": [
+      "P12-a-red.json"
+    ],
+    "correlationIds": [
+      "7ce2eeb290084d85a42023511ead7f45",
+      "187c8e06f3384b07aa408f102fa64bfb",
+      "94a6d534aca646ecbd01afd838d87465",
+      "a67735b1bd4a498b93a56793f0de7100",
+      "3082aa7861a0426ba2b5a26fcb74f607",
+      "4b14142334c443a4922834111a919d65",
+      "bb1277483fad4825aeb9a004c88f3497"
+    ],
+    "observado": [
+      "Detalle mostrado: Parte de la información no está disponible en este momento (estado del cobro). Intenta de nuevo más tarde. Pago confirmado Total: $8.150 Dirección de entrega: Av. Pajaritos 3450, Maipú Medio de pago: Depósito bancario · Estado cobro: No dis"
+    ],
+    "pedido": "ORD-2026-1122-0006",
+    "fin": "2026-11-21T21:04:36-03:00",
+    "resultado": "aprobada",
+    "motivo": "",
+    "trazas": "P12-trazas.log",
+    "persistencia": "P12-persistencia.json"
+  }
+}

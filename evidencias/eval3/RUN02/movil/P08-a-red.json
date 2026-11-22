@@ -1,0 +1,303 @@
+[
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/auth/session",
+    "estado": 401,
+    "correlationId": "fe5338e6c5624ed7a5ae7b66e0389444",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": null
+  },
+  {
+    "metodo": "POST",
+    "url": "https://localhost:8443/api/v1/auth/login",
+    "estado": 200,
+    "correlationId": "cd05bf46d34546afa7cf0c0cb1864fed",
+    "idempotencyKey": null,
+    "cuerpoEnviado": {
+      "email": "constanza@gmail.com",
+      "password": "[oculto]"
+    },
+    "respuesta": null
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/auth/session",
+    "estado": 200,
+    "correlationId": "2aa3161fef3a41c198763bd6e324ad37",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": null
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/products",
+    "estado": 200,
+    "correlationId": "eab61087a80b4a14826e90a7a6e7dda6",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": null
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/orders/mine",
+    "estado": 200,
+    "correlationId": "44d66876244d4f5290a3f0c17b476de9",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": null
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/auth/session",
+    "estado": 200,
+    "correlationId": "185a5f74f18b4db3acd7e9c7a703b311",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": null
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/products",
+    "estado": 200,
+    "correlationId": "f3b4a3728bf1426d9784d415c6fa04f0",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": null
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/auth/session",
+    "estado": 200,
+    "correlationId": "5184819a61fe42098443fd37815537ac",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": {
+      "user": {
+        "id": "c-demo-01",
+        "name": "Constanza Rivas",
+        "role": "cliente"
+      },
+      "mustChangePassword": "[oculto]",
+      "csrfToken": "[oculto]",
+      "expiresAt": "2026-11-22T00:14:53Z"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/products",
+    "estado": 200,
+    "correlationId": "f8c7eaf866ca4039a0a2377a3b0bd1b1",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": {
+      "items": [
+        {
+          "id": "p-0001",
+          "name": "Empanada de pino",
+          "category": "horno",
+          "price": 2500,
+          "finalPrice": 2500,
+          "promotion": null,
+          "description": "Carne molida, cebolla, huevo duro, aceituna y pasas. La clásica chilena.",
+          "available": true
+        },
+        {
+          "id": "p-0002",
+          "name": "Empanada de queso",
+          "category": "horno",
+          "price": 2200,
+          "finalPrice": 1870,
+          "promotion": {
+            "id": "pr-0002",
+            "name": "15% en empanadas de queso",
+            "discountPercent": 15
+          },
+          "description": "Queso gauda derretido, horneada hasta dorar.",
+          "available": true
+        },
+        {
+          "id": "p-0003",
+          "name": "Empanada napolitana",
+          "category": "horno",
+          "price": 2800,
+          "finalPrice": 2800,
+          "promotion": null,
+          "description": "Jamón, queso, tomate y orégano.",
+          "available": false
+        },
+        {
+          "id": "p-0004",
+          "name": "Empanada de carne",
+          "category": "frita",
+          "price": 3500,
+          "finalPrice": 3150,
+          "promotion": {
+            "id": "pr-0001",
+            "name": "10% en empanadas de carne",
+            "discountPercent": 10
+          },
+          "description": "Rellena con carne molida, cebolla y ajo, frita al momento.",
+          "available": true
+        },
+        {
+          "id": "p-0005",
+          "name": "Empanada de camarón",
+          "category": "frita",
+          "price": 3500,
+          "finalPrice": 3500,
+          "promotion": null,
+          "description": "Camarón, queso, cebolla y pimentón.",
+          "available": true
+        },
+        {
+          "id": "p-0006",
+          "name": "Empanada de mariscos",
+          "category": "frita",
+          "price": 3900,
+          "finalPrice": 3900,
+          "promotion": null,
+          "description": "Mezcla de mariscos salteados con salsa verde.",
+          "available": true
+        },
+        {
+          "id": "p-0007",
+          "name": "Mote con huesillo",
+          "category": "bebida",
+          "price": 1800,
+          "finalPrice": 1800,
+          "promotion": null,
+          "description": "Bebida tradicional bien helada.",
+          "available": true
+        },
+        {
+          "id": "p-0008",
+          "name": "Bebida 350ml",
+          "category": "bebida",
+          "price": 1200,
+          "finalPrice": 1200,
+          "promotion": null,
+          "description": "A elección: Coca-Cola, Sprite o Fanta.",
+          "available": true
+        }
+      ]
+    }
+  },
+  {
+    "metodo": "POST",
+    "url": "https://localhost:8443/api/v1/orders",
+    "estado": 503,
+    "correlationId": "3d772c90575f4554b991aeefaab77b9f",
+    "idempotencyKey": "6bb50961a35144fdbf747950f6479be9",
+    "cuerpoEnviado": {
+      "items": [
+        {
+          "productId": "p-0002",
+          "quantity": 1
+        }
+      ],
+      "paymentMethod": "deposito"
+    },
+    "respuesta": {
+      "error": {
+        "code": "SERVICE_UNAVAILABLE",
+        "message": "El servicio no está disponible",
+        "correlationId": "3d772c90575f4554b991aeefaab77b9f"
+      }
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/orders/mine",
+    "estado": 200,
+    "correlationId": "75b516d4dd634c1cb4c8d6d0b8a83e54",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": {
+      "items": [
+        {
+          "id": "ORD-2026-1121-0008",
+          "createdAt": "2026-11-21T23:59:11.329Z",
+          "status": "pendiente_pago",
+          "itemsCount": 1,
+          "total": 1200,
+          "summary": "Bebida 350ml x1",
+          "canCancel": true
+        },
+        {
+          "id": "ORD-2026-1121-0007",
+          "createdAt": "2026-11-21T23:59:07.851Z",
+          "status": "pendiente_pago",
+          "itemsCount": 1,
+          "total": 1800,
+          "summary": "Mote con huesillo x1",
+          "canCancel": true
+        },
+        {
+          "id": "ORD-2026-1121-0006",
+          "createdAt": "2026-11-21T23:58:59.169Z",
+          "status": "pagado",
+          "itemsCount": 3,
+          "total": 8150,
+          "summary": "Empanada de pino x2, Empanada de carne x1",
+          "canCancel": true
+        },
+        {
+          "id": "ORD-2026-1121-0005",
+          "createdAt": "2026-11-21T23:58:47.845Z",
+          "status": "pendiente_pago",
+          "itemsCount": 1,
+          "total": 1870,
+          "summary": "Empanada de queso x1",
+          "canCancel": true
+        },
+        {
+          "id": "ORD-2026-1121-0003",
+          "createdAt": "2026-11-21T23:57:41.890Z",
+          "status": "pendiente_pago",
+          "itemsCount": 1,
+          "total": 1200,
+          "summary": "Bebida 350ml x1",
+          "canCancel": true
+        },
+        {
+          "id": "ORD-2026-1121-0002",
+          "createdAt": "2026-11-21T23:57:37.880Z",
+          "status": "pendiente_pago",
+          "itemsCount": 1,
+          "total": 1800,
+          "summary": "Mote con huesillo x1",
+          "canCancel": true
+        },
+        {
+          "id": "ORD-2026-1121-0001",
+          "createdAt": "2026-11-21T23:57:29.574Z",
+          "status": "pagado",
+          "itemsCount": 3,
+          "total": 8150,
+          "summary": "Empanada de pino x2, Empanada de carne x1",
+          "canCancel": true
+        },
+        {
+          "id": "ORD-2026-0831",
+          "createdAt": "2026-08-31T20:47:00.000Z",
+          "status": "pendiente_pago",
+          "itemsCount": 3,
+          "total": 6800,
+          "summary": "Empanada de pino x2, Mote con huesillo x1",
+          "canCancel": true
+        },
+        {
+          "id": "ORD-2026-0819",
+          "createdAt": "2026-08-19T16:20:00.000Z",
+          "status": "entregado",
+          "itemsCount": 6,
+          "total": 16400,
+          "summary": "Empanada de carne x4, Bebida 350ml x2",
+          "canCancel": false
+        }
+      ],
+      "nextCursor": null
+    }
+  }
+]

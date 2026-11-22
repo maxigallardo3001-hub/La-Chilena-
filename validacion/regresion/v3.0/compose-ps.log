@@ -1,0 +1,17 @@
+﻿SERVICE         STATUS
+auth            Up 32 seconds (healthy)
+certs           Exited (0) 41 seconds ago
+clients         Up 21 seconds (healthy)
+frontend        Up 11 seconds (healthy)
+gateway         Up 21 seconds (healthy)
+graphql         Up 31 seconds (healthy)
+inventory       Up 32 seconds (healthy)
+mailcheck-sim   Up 31 seconds (healthy)
+mailpit         Up 42 seconds (healthy)
+mongo           Up 41 seconds (healthy)
+notifications   Up 31 seconds (healthy)
+orders          Up 32 seconds (healthy)
+payments        Up 32 seconds (healthy)
+servipag-sim    Up 32 seconds (healthy)
+vault           Up 40 seconds (healthy)
+vault-init      Exited (0) 33 seconds ago
