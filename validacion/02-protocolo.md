@@ -1,6 +1,6 @@
 # Etapa 2 — Criterios y Protocolo de Prueba
 
-**Versión del protocolo:** 1.0, escrita y versionada antes de la primera ejecución (`RUN01`). Cualquier cambio posterior se registra al final de este archivo, con su motivo y las pruebas que deben repetirse.
+**Versión del protocolo:** 1.2. La versión 1.0 se escribió y versionó antes de `RUN01`; la 1.2 agrega `CA13`–`CA18` y `P13`–`P18` antes de su primera ejecución (`RUN04`). Cualquier cambio posterior se registra al final de este archivo, con su motivo y las pruebas que deben repetirse.
 
 ## Reglas Comunes
 
@@ -32,6 +32,12 @@
 | `CA10` | `F05`, `F02` | RF12 | Sin sesión, y con una cookie de sesión inválida, Mis pedidos redirige al ingreso. Otro cliente recibe `FORBIDDEN` por GraphQL y `403` por REST al pedir el pedido ajeno, sin datos. |
 | `CA11` | `F05` | Módulo 8 | Una consulta `misPedidos` de 20 elementos con todos los campos se rechaza con `QUERY_TOO_COSTLY` y sin datos. |
 | `CA12` | `F05` | Módulo 8 | Con `payments` detenido, el detalle del pedido indica que el estado del cobro no está disponible y no lo presenta como "Pendiente". |
+| `CA13` | `F06` | RF3 | El cliente anula un pedido pendiente desde Mis pedidos indicando un motivo: la pantalla lo muestra "Anulado", una sesión nueva lo lee `anulado` y MongoDB conserva el pedido con su motivo y el cobro anulado. Un pedido entregado no ofrece "Anular" y su anulación por API responde `409`. |
+| `CA14` | `F03`, `F08` | RF5, RF6, RF11 | Un visitante se registra en `registro.html` después de validar su correo y queda con sesión; un RUN con dígito verificador incorrecto se rechaza en pantalla sin crear la cuenta; el administrador registra un cliente en `admin-clientes.html` y el cliente recibe en Mailpit su clave temporal. |
+| `CA15` | `F12` | RF9 | El dueño consulta el reporte del día actual según la hora de Chile (`America/Santiago`, la del negocio) y este incluye los pedidos pagados antes en la misma ejecución (al menos uno). La pantalla muestra los mismos ingresos y pedidos efectivos que la respuesta de `/reports/sales`, que no contiene RUN, direcciones, correos ni teléfonos. Un cajero no obtiene el reporte (`403`). |
+| `CA16` | `F07` | RF7, RF10 | El administrador cambia el precio de un producto en el mantenedor y el catálogo público, abierto en otra sesión, muestra el precio nuevo. Un precio `0` se rechaza en el servidor y el precio original se restaura al terminar. |
+| `CA17` | `F11` | RF2, RF13 | Despacho ve el pedido pagado con su dirección y lo avanza a preparación, despacho y entrega; el cliente lo ve "Entregado" y MongoDB guarda el historial completo. Saltar de `pagado` a `entregado` responde `409`. |
+| `CA18` | `F08` | RF10, RF12 | El administrador crea una cuenta de cajero; la clave temporal llega a Mailpit; con ella el cajero debe cambiar su contraseña antes de entrar a la caja, y después ingresa con la nueva. MongoDB guarda la cuenta sin cambio de clave pendiente. |
 
 ## Escenarios por Recorrido Crítico
 
@@ -40,6 +46,8 @@
 | `RC1` Catálogo | `P01` | `P02` (producto no disponible, precio según sesión) | `P03` (inventory detenido y recuperación) | Es la entrada de todas las ventas; mostrar precios equivocados o un catálogo vacío como válido engaña al cliente. |
 | `RC2` Pedido y pago | `P04`, `P05` | `P07` (rol sin permiso intenta pagar) | `P06` (reintento sin duplicado), `P08` (payments detenido y recuperación) | Mueve dinero: duplicados, pagos marcados por quien no corresponde o pedidos a medias dañan al cliente y al negocio. |
 | `RC3` Mis pedidos | `P09` | `P10` (sin sesión, sesión expirada, recurso ajeno) | `P11` (límite de costo GraphQL), `P12` (payments detenido) | Expone datos personales y de pago; la agregación no debe filtrar datos ajenos ni presentar información incompleta como completa. |
+
+Los flujos que no son recorridos críticos tienen una prueba de extremo a extremo cada uno, con su caso exitoso y su rechazo (`P13`–`P18`), para que ningún requisito en alcance quede sin criterio propio.
 
 ## Fichas de Prueba
 
@@ -165,6 +173,66 @@ Todas las fichas comparten las reglas comunes: precondición de versión y estad
 | Verificación | Captura, red (la respuesta de GraphQL con `pago: null` y su error) y trazas. |
 | Restauración | `docker compose up -d --wait payments`. |
 
+### P13 — Anular un pedido con motivo
+| Campo | Contenido |
+|---|---|
+| Identificación | `P13`, `F06`, RF3, `CA13`. |
+| Precondiciones | Cliente con sesión; pedido semilla `ORD-2026-0819` entregado. |
+| Procedimiento | Crear un pedido por depósito, abrir Mis pedidos, pulsar "Anular", elegir el motivo "Error en el pedido" y confirmar. Leer el pedido desde una sesión nueva. Revisar que `ORD-2026-0819` no ofrece "Anular" e intentar anularlo por API. |
+| Resultado esperado | El pedido aparece "Anulado"; la sesión nueva lo lee `anulado`; el pedido entregado no tiene botón y la API responde `409`. |
+| Verificación | Capturas, red, trazas (S18 y la anulación del cobro en `payments`) y persistencia (`cancelReason` y cobro `anulado`). |
+| Restauración | Restauración común. |
+
+### P14 — Registro de clientes, propio y asistido
+| Campo | Contenido |
+|---|---|
+| Identificación | `P14`, `F03` y `F08`, RF5, RF6 y RF11, `CA14`. |
+| Precondiciones | Sin sesión para el registro propio; cuenta de administrador para el asistido; Mailpit disponible. |
+| Procedimiento | (a) En `registro.html`, completar la ficha con un RUN válido, validar el correo y crear la cuenta. (b) Repetir con un RUN de dígito verificador incorrecto. (c) Como administrador, registrar otro cliente en `admin-clientes.html` y buscar su correo en Mailpit. |
+| Resultado esperado | (a) El correo se marca verificado y la cuenta queda creada con sesión. (b) Mensaje de RUN no válido y ninguna cuenta con ese correo. (c) El cliente aparece en el listado y su correo con la clave temporal llega a Mailpit. |
+| Verificación | Capturas, red, trazas (S05, S04, `mailcheck-sim`, `auth`) y persistencia (`clients.clients` sin RUN ni dirección en la proyección). |
+| Restauración | Restauración común. |
+
+### P15 — Reporte de ventas
+| Campo | Contenido |
+|---|---|
+| Identificación | `P15`, `F12`, RF9, `CA15`. |
+| Precondiciones | Pedidos pagados de la misma ejecución; cuentas de dueño y cajero. |
+| Procedimiento | Como dueño, abrir `reportes.html`, elegir como período el día actual en Chile y consultar. Como cajero, pedir el mismo reporte por API. |
+| Resultado esperado | Al menos un pedido efectivo (el pagado en `P05`); ingresos y pedidos efectivos iguales a la respuesta; la respuesta no contiene `run`, `address`, `deliveryAddress`, `email` ni `phone`; el cajero recibe `403`. |
+| Verificación | Captura, red y trazas (S24, `db_read` agregado en `orders`). |
+| Restauración | No modifica datos. |
+
+### P16 — Mantenedor de productos
+| Campo | Contenido |
+|---|---|
+| Identificación | `P16`, `F07`, RF7 y RF10, `CA16`. |
+| Precondiciones | Producto `p-0008` (Bebida 350ml) a $1.200; cuenta de administrador. |
+| Procedimiento | Editar el precio a $1.350 en `admin-productos.html`. En otra sesión sin cuenta, abrir el catálogo. Enviar por API un precio `0`. Restaurar $1.200. |
+| Resultado esperado | El catálogo muestra $1.350; el precio `0` responde `400`; al final el producto vuelve a $1.200. |
+| Verificación | Capturas, red, trazas (S30 y `db_write` en `inventory.products`) y persistencia del producto. |
+| Restauración | La prueba deja el precio en $1.200. |
+
+### P17 — Despacho de un pedido
+| Campo | Contenido |
+|---|---|
+| Identificación | `P17`, `F11`, RF2 y RF13, `CA17`. |
+| Precondiciones | Cuentas de cliente, cajero y despacho. |
+| Procedimiento | El cliente crea un pedido y el cajero confirma su pago. Despacho intenta por API pasarlo directo a `entregado` y luego, en `despacho.html`, lo avanza a preparación, despacho y entrega. El cliente abre Mis pedidos. |
+| Resultado esperado | El salto responde `409`; la cola muestra la dirección; tras la entrega el pedido sale de la cola y el cliente lo ve "Entregado". |
+| Verificación | Capturas, red, trazas (S23) y persistencia del historial. |
+| Restauración | Restauración común. |
+
+### P18 — Alta de personal con clave temporal
+| Campo | Contenido |
+|---|---|
+| Identificación | `P18`, `F08`, RF10 y RF12, `CA18`. |
+| Precondiciones | Cuenta de administrador; Mailpit disponible. |
+| Procedimiento | Crear un cajero en `admin-usuarios.html`, leer la clave temporal en Mailpit, ingresar con ella, cambiar la contraseña en el aviso obligatorio y volver a ingresar con la nueva. |
+| Resultado esperado | El correo llega con una clave `Tmp-…`; el ingreso con ella exige el cambio antes de mostrar la caja; con la clave nueva se entra a `ventas.html`. |
+| Verificación | Capturas, red, trazas (S08, S29) y persistencia (`auth.accounts` con rol `cajero` y sin cambio pendiente). |
+| Restauración | Restauración común. |
+
 ## Pruebas de Regresión
 
 Se ejecutan después de cada incremento y en la versión final, antes de dar por cerrado un cambio.
@@ -182,3 +250,4 @@ Se ejecutan después de cada incremento y en la versión final, antes de dar por
 | 0.9 | 2026-11-21 | Ensayo de la herramienta en escritorio (resultados descartados, no son ejecuciones) | Comprobar el script antes de ejecutar: en `P09` la etiqueta de `pagado` en la interfaz es "Pago confirmado", y en `P11` el rechazo llega con HTTP `400` | Ninguna; el ensayo no se cuenta |
 | 1.0 | 2026-11-21 | Versión inicial | — | — |
 | 1.1 | 2026-11-21 | La herramienta calcula la versión sin considerar los registros de `validacion/` y `evidencias/` | `RUN03` quedó marcada `dirty` por los CSV que escribió `RUN02`, sin cambios de código | Ninguna: no cambia criterios ni procedimientos |
+| 1.2 | 2026-11-21 | Se agregan `CA13`–`CA18` y las fichas `P13`–`P18` | `RUN02` y `RUN03` dejaron seis requisitos (`RF3`, `RF6`, `RF9`, `RF10`, `RF11`, `RF13`) solo con regresión, sin criterio propio. Los criterios nuevos se escriben y versionan antes de ejecutarlos | `P01`–`P18` en ejecuciones nuevas desde el estado inicial. En el ensayo, `P15` comparaba $0 con $0 porque el reporte de "hoy" no traía pedidos; antes de ejecutar, `CA15` se precisa para exigir los pedidos pagados del día de Chile |

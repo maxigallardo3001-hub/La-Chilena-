@@ -50,18 +50,23 @@ def mongo(env, script):
 
 
 def persistence(env, record):
+    checks = {}
+    for item in record.get("consultas", []):
+        script = (f"EJSON.stringify(db.getSiblingDB('{item['base']}').{item['coleccion']}.find("
+                  f"{json.dumps(item['filtro'])}, {json.dumps(item['proyeccion'])}).toArray())")
+        checks[f"{item['base']}.{item['coleccion']} {json.dumps(item['filtro'], ensure_ascii=False)}"] = mongo(env, script)
     order = record.get("pedido")
     if not order:
-        return None
-    checks = {
+        return checks or None
+    checks.update({
         "pedido": mongo(env, f"EJSON.stringify(db.getSiblingDB('orders').orders.findOne({{_id: '{order}'}}, "
                              "{_id: 1, status: 1, total: 1, paymentMethod: 1, idempotencyKey: 1, createdAt: 1, "
-                             "'history.status': 1}))"),
+                             "cancelReason: 1, 'history.status': 1}))"),
         "cobro": mongo(env, f"EJSON.stringify(db.getSiblingDB('payments').payments.findOne({{orderId: '{order}'}}, "
                             "{_id: 0, orderId: 1, status: 1, amount: 1, method: 1, confirmedAt: 1}))"),
         "boleta": mongo(env, f"EJSON.stringify(db.getSiblingDB('payments').receipts.findOne({{orderId: '{order}'}}, "
                              "{_id: 1, orderId: 1, net: 1, iva: 1, total: 1, issuedAt: 1}))"),
-    }
+    })
     if record.get("idempotencyKey"):
         checks["pedidosConLaMismaLlave"] = mongo(
             env, f"db.getSiblingDB('orders').orders.countDocuments({{idempotencyKey: '{record['idempotencyKey']}'}})")
