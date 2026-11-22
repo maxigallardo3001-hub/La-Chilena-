@@ -1,0 +1,138 @@
+[
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/auth/session",
+    "estado": 401,
+    "correlationId": "16654990a22f41b4856142e9af8a37e6",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": null
+  },
+  {
+    "metodo": "POST",
+    "url": "https://localhost:8443/api/v1/auth/login",
+    "estado": 200,
+    "correlationId": "122e629eef49408fa092b9ef14f28321",
+    "idempotencyKey": null,
+    "cuerpoEnviado": {
+      "email": "p18-4a4e5a8d@example.cl",
+      "password": "[oculto]"
+    },
+    "respuesta": null
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/auth/session",
+    "estado": 200,
+    "correlationId": "030e6e5a344d4d108f1e78fa8f7bb4b7",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": null
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/orders?status=pendiente_pago&page=1&size=20",
+    "estado": 200,
+    "correlationId": "1f80741b08a8404d8c1d930db85e2801",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": null
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/auth/session",
+    "estado": 200,
+    "correlationId": "fb789451fc874cba9cbc5f4a14476fcf",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": {
+      "user": {
+        "id": "fbf21e82-f367-4706-8d88-147028c50e54",
+        "name": "Cajero de Prueba",
+        "role": "cajero"
+      },
+      "mustChangePassword": "[oculto]",
+      "csrfToken": "[oculto]",
+      "expiresAt": "2026-11-22T00:51:19Z"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/orders?status=pendiente_pago&page=1&size=20",
+    "estado": 200,
+    "correlationId": "22d7dcde4b15443584ac3715c32ce0a9",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": {
+      "items": [
+        {
+          "id": "ORD-2026-0831",
+          "createdAt": "2026-08-31T20:47:00.000Z",
+          "status": "pendiente_pago",
+          "total": 6800,
+          "paymentMethod": "deposito",
+          "clientName": "Constanza Rivas",
+          "items": [
+            {
+              "name": "Empanada de pino",
+              "quantity": 2
+            },
+            {
+              "name": "Mote con huesillo",
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "id": "ORD-2026-1121-0002",
+          "createdAt": "2026-11-22T00:35:24.911Z",
+          "status": "pendiente_pago",
+          "total": 1800,
+          "paymentMethod": "deposito",
+          "clientName": "Constanza Rivas",
+          "items": [
+            {
+              "name": "Mote con huesillo",
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "id": "ORD-2026-1121-0003",
+          "createdAt": "2026-11-22T00:35:28.268Z",
+          "status": "pendiente_pago",
+          "total": 1200,
+          "paymentMethod": "deposito",
+          "clientName": "Constanza Rivas",
+          "items": [
+            {
+              "name": "Bebida 350ml",
+              "quantity": 1
+            }
+          ]
+        }
+      ],
+      "page": 1,
+      "size": 20,
+      "total": 3
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/auth/session",
+    "estado": 200,
+    "correlationId": "793d70d5ff26478b945c665fb9a528e0",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": {
+      "user": {
+        "id": "fbf21e82-f367-4706-8d88-147028c50e54",
+        "name": "Cajero de Prueba",
+        "role": "cajero"
+      },
+      "mustChangePassword": "[oculto]",
+      "csrfToken": "[oculto]",
+      "expiresAt": "2026-11-22T00:51:20Z"
+    }
+  }
+]

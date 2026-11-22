@@ -1,0 +1,378 @@
+[
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/auth/session",
+    "estado": 401,
+    "correlationId": "3e23c508b9e849649157220834b7cb61",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": null
+  },
+  {
+    "metodo": "POST",
+    "url": "https://localhost:8443/api/v1/auth/login",
+    "estado": 200,
+    "correlationId": "d4300b477cde4a60915677bbe3d2fad4",
+    "idempotencyKey": null,
+    "cuerpoEnviado": {
+      "email": "despacho@lachilena.cl",
+      "password": "[oculto]"
+    },
+    "respuesta": null
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/auth/session",
+    "estado": 200,
+    "correlationId": "ae2dfd14f0a34077af200542b4d09098",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": null
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/orders?page=1&size=20",
+    "estado": 200,
+    "correlationId": "9f07cdbfab6349a98e61971fef265430",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": null
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/auth/session",
+    "estado": 200,
+    "correlationId": "10aa04c4fbbc439cad88e1ccd59801a5",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": {
+      "user": {
+        "id": "u-demo-despacho",
+        "name": "Marcelo Soto",
+        "role": "despacho"
+      },
+      "mustChangePassword": "[oculto]",
+      "csrfToken": "[oculto]",
+      "expiresAt": "2026-11-22T00:53:20Z"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/orders?page=1&size=20",
+    "estado": 200,
+    "correlationId": "6a91ca9f1ee04fe592fc61403c068feb",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": {
+      "items": [
+        {
+          "id": "ORD-2026-1121-0001",
+          "createdAt": "2026-11-22T00:35:16.727Z",
+          "status": "pagado",
+          "total": 8150,
+          "paymentMethod": "deposito",
+          "clientName": "Constanza Rivas",
+          "items": [
+            {
+              "name": "Empanada de pino",
+              "quantity": 2
+            },
+            {
+              "name": "Empanada de carne",
+              "quantity": 1
+            }
+          ],
+          "deliveryAddress": "Av. Pajaritos 3450, Maipú"
+        },
+        {
+          "id": "ORD-2026-1121-0008",
+          "createdAt": "2026-11-22T00:37:23.101Z",
+          "status": "pagado",
+          "total": 8150,
+          "paymentMethod": "deposito",
+          "clientName": "Constanza Rivas",
+          "items": [
+            {
+              "name": "Empanada de pino",
+              "quantity": 2
+            },
+            {
+              "name": "Empanada de carne",
+              "quantity": 1
+            }
+          ],
+          "deliveryAddress": "Av. Pajaritos 3450, Maipú"
+        },
+        {
+          "id": "ORD-2026-1121-0012",
+          "createdAt": "2026-11-22T00:38:17.262Z",
+          "status": "pagado",
+          "total": 3500,
+          "paymentMethod": "deposito",
+          "clientName": "Constanza Rivas",
+          "items": [
+            {
+              "name": "Empanada de camarón",
+              "quantity": 1
+            }
+          ],
+          "deliveryAddress": "Av. Pajaritos 3450, Maipú"
+        }
+      ],
+      "page": 1,
+      "size": 20,
+      "total": 3
+    }
+  },
+  {
+    "metodo": "POST",
+    "url": "https://localhost:8443/api/v1/orders/ORD-2026-1121-0012/transitions",
+    "estado": 409,
+    "correlationId": "5e20e9730afc4a2fb44e232ca60a5fe4",
+    "idempotencyKey": null,
+    "cuerpoEnviado": {
+      "to": "entregado"
+    },
+    "respuesta": {
+      "error": {
+        "code": "INVALID_TRANSITION",
+        "message": "No se puede pasar de pagado a entregado",
+        "correlationId": "5e20e9730afc4a2fb44e232ca60a5fe4"
+      }
+    }
+  },
+  {
+    "metodo": "POST",
+    "url": "https://localhost:8443/api/v1/orders/ORD-2026-1121-0012/transitions",
+    "estado": 200,
+    "correlationId": "2093b281367046f0ad839f1eaf0c3564",
+    "idempotencyKey": null,
+    "cuerpoEnviado": {
+      "to": "en_preparacion"
+    },
+    "respuesta": {
+      "id": "ORD-2026-1121-0012",
+      "status": "en_preparacion",
+      "updatedAt": "2026-11-22T00:38:21.615Z"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/orders?page=1&size=20",
+    "estado": 200,
+    "correlationId": "909e3099e0c24bdc866bb80f949a8683",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": {
+      "items": [
+        {
+          "id": "ORD-2026-1121-0001",
+          "createdAt": "2026-11-22T00:35:16.727Z",
+          "status": "pagado",
+          "total": 8150,
+          "paymentMethod": "deposito",
+          "clientName": "Constanza Rivas",
+          "items": [
+            {
+              "name": "Empanada de pino",
+              "quantity": 2
+            },
+            {
+              "name": "Empanada de carne",
+              "quantity": 1
+            }
+          ],
+          "deliveryAddress": "Av. Pajaritos 3450, Maipú"
+        },
+        {
+          "id": "ORD-2026-1121-0008",
+          "createdAt": "2026-11-22T00:37:23.101Z",
+          "status": "pagado",
+          "total": 8150,
+          "paymentMethod": "deposito",
+          "clientName": "Constanza Rivas",
+          "items": [
+            {
+              "name": "Empanada de pino",
+              "quantity": 2
+            },
+            {
+              "name": "Empanada de carne",
+              "quantity": 1
+            }
+          ],
+          "deliveryAddress": "Av. Pajaritos 3450, Maipú"
+        },
+        {
+          "id": "ORD-2026-1121-0012",
+          "createdAt": "2026-11-22T00:38:17.262Z",
+          "status": "en_preparacion",
+          "total": 3500,
+          "paymentMethod": "deposito",
+          "clientName": "Constanza Rivas",
+          "items": [
+            {
+              "name": "Empanada de camarón",
+              "quantity": 1
+            }
+          ],
+          "deliveryAddress": "Av. Pajaritos 3450, Maipú"
+        }
+      ],
+      "page": 1,
+      "size": 20,
+      "total": 3
+    }
+  },
+  {
+    "metodo": "POST",
+    "url": "https://localhost:8443/api/v1/orders/ORD-2026-1121-0012/transitions",
+    "estado": 200,
+    "correlationId": "5f7fb6d5c236441fa0b3f74fee8f62ce",
+    "idempotencyKey": null,
+    "cuerpoEnviado": {
+      "to": "despachado"
+    },
+    "respuesta": {
+      "id": "ORD-2026-1121-0012",
+      "status": "despachado",
+      "updatedAt": "2026-11-22T00:38:21.762Z"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/orders?page=1&size=20",
+    "estado": 200,
+    "correlationId": "b3bacd4a4c754ee7a7d0323a57a55c24",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": {
+      "items": [
+        {
+          "id": "ORD-2026-1121-0001",
+          "createdAt": "2026-11-22T00:35:16.727Z",
+          "status": "pagado",
+          "total": 8150,
+          "paymentMethod": "deposito",
+          "clientName": "Constanza Rivas",
+          "items": [
+            {
+              "name": "Empanada de pino",
+              "quantity": 2
+            },
+            {
+              "name": "Empanada de carne",
+              "quantity": 1
+            }
+          ],
+          "deliveryAddress": "Av. Pajaritos 3450, Maipú"
+        },
+        {
+          "id": "ORD-2026-1121-0008",
+          "createdAt": "2026-11-22T00:37:23.101Z",
+          "status": "pagado",
+          "total": 8150,
+          "paymentMethod": "deposito",
+          "clientName": "Constanza Rivas",
+          "items": [
+            {
+              "name": "Empanada de pino",
+              "quantity": 2
+            },
+            {
+              "name": "Empanada de carne",
+              "quantity": 1
+            }
+          ],
+          "deliveryAddress": "Av. Pajaritos 3450, Maipú"
+        },
+        {
+          "id": "ORD-2026-1121-0012",
+          "createdAt": "2026-11-22T00:38:17.262Z",
+          "status": "despachado",
+          "total": 3500,
+          "paymentMethod": "deposito",
+          "clientName": "Constanza Rivas",
+          "items": [
+            {
+              "name": "Empanada de camarón",
+              "quantity": 1
+            }
+          ],
+          "deliveryAddress": "Av. Pajaritos 3450, Maipú"
+        }
+      ],
+      "page": 1,
+      "size": 20,
+      "total": 3
+    }
+  },
+  {
+    "metodo": "POST",
+    "url": "https://localhost:8443/api/v1/orders/ORD-2026-1121-0012/transitions",
+    "estado": 200,
+    "correlationId": "5baeaca0e259483ca2a5684d8ece4127",
+    "idempotencyKey": null,
+    "cuerpoEnviado": {
+      "to": "entregado"
+    },
+    "respuesta": {
+      "id": "ORD-2026-1121-0012",
+      "status": "entregado",
+      "updatedAt": "2026-11-22T00:38:21.908Z"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/orders?page=1&size=20",
+    "estado": 200,
+    "correlationId": "b2eb1a6fe42c4d91b497e9fae987fae0",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": {
+      "items": [
+        {
+          "id": "ORD-2026-1121-0001",
+          "createdAt": "2026-11-22T00:35:16.727Z",
+          "status": "pagado",
+          "total": 8150,
+          "paymentMethod": "deposito",
+          "clientName": "Constanza Rivas",
+          "items": [
+            {
+              "name": "Empanada de pino",
+              "quantity": 2
+            },
+            {
+              "name": "Empanada de carne",
+              "quantity": 1
+            }
+          ],
+          "deliveryAddress": "Av. Pajaritos 3450, Maipú"
+        },
+        {
+          "id": "ORD-2026-1121-0008",
+          "createdAt": "2026-11-22T00:37:23.101Z",
+          "status": "pagado",
+          "total": 8150,
+          "paymentMethod": "deposito",
+          "clientName": "Constanza Rivas",
+          "items": [
+            {
+              "name": "Empanada de pino",
+              "quantity": 2
+            },
+            {
+              "name": "Empanada de carne",
+              "quantity": 1
+            }
+          ],
+          "deliveryAddress": "Av. Pajaritos 3450, Maipú"
+        }
+      ],
+      "page": 1,
+      "size": 20,
+      "total": 2
+    }
+  }
+]

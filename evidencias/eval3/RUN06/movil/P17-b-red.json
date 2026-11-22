@@ -1,0 +1,347 @@
+[
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/auth/session",
+    "estado": 401,
+    "correlationId": "755209859a084b45a0371ad38db17a03",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": null
+  },
+  {
+    "metodo": "POST",
+    "url": "https://localhost:8443/api/v1/auth/login",
+    "estado": 200,
+    "correlationId": "d2f00c702015431bb04eb5c56883c7dd",
+    "idempotencyKey": null,
+    "cuerpoEnviado": {
+      "email": "cajero@lachilena.cl",
+      "password": "[oculto]"
+    },
+    "respuesta": null
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/auth/session",
+    "estado": 200,
+    "correlationId": "66350f0fcb814cdd8bef447c7345db03",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": null
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/orders?status=pendiente_pago&page=1&size=20",
+    "estado": 200,
+    "correlationId": "16e688bb7ff648cfab945a4634e47acc",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": null
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/auth/session",
+    "estado": 200,
+    "correlationId": "d0b2e33045e149508d01619414b50b84",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": {
+      "user": {
+        "id": "u-demo-cajero",
+        "name": "Ítalo Muñoz",
+        "role": "cajero"
+      },
+      "mustChangePassword": "[oculto]",
+      "csrfToken": "[oculto]",
+      "expiresAt": "2026-11-22T00:59:36Z"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/orders?status=pendiente_pago&page=1&size=20",
+    "estado": 200,
+    "correlationId": "9317402d2ae840f9897d1b05d583cd1a",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": {
+      "items": [
+        {
+          "id": "ORD-2026-0831",
+          "createdAt": "2026-08-31T20:47:00.000Z",
+          "status": "pendiente_pago",
+          "total": 6800,
+          "paymentMethod": "deposito",
+          "clientName": "Constanza Rivas",
+          "items": [
+            {
+              "name": "Empanada de pino",
+              "quantity": 2
+            },
+            {
+              "name": "Mote con huesillo",
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "id": "ORD-2026-1121-0002",
+          "createdAt": "2026-11-22T00:41:43.029Z",
+          "status": "pendiente_pago",
+          "total": 1800,
+          "paymentMethod": "deposito",
+          "clientName": "Constanza Rivas",
+          "items": [
+            {
+              "name": "Mote con huesillo",
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "id": "ORD-2026-1121-0003",
+          "createdAt": "2026-11-22T00:41:46.850Z",
+          "status": "pendiente_pago",
+          "total": 1200,
+          "paymentMethod": "deposito",
+          "clientName": "Constanza Rivas",
+          "items": [
+            {
+              "name": "Bebida 350ml",
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "id": "ORD-2026-1121-0007",
+          "createdAt": "2026-11-22T00:43:31.154Z",
+          "status": "pendiente_pago",
+          "total": 1870,
+          "paymentMethod": "deposito",
+          "clientName": "Constanza Rivas",
+          "items": [
+            {
+              "name": "Empanada de queso",
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "id": "ORD-2026-1121-0009",
+          "createdAt": "2026-11-22T00:43:49.079Z",
+          "status": "pendiente_pago",
+          "total": 1800,
+          "paymentMethod": "deposito",
+          "clientName": "Constanza Rivas",
+          "items": [
+            {
+              "name": "Mote con huesillo",
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "id": "ORD-2026-1121-0010",
+          "createdAt": "2026-11-22T00:43:52.438Z",
+          "status": "pendiente_pago",
+          "total": 1200,
+          "paymentMethod": "deposito",
+          "clientName": "Constanza Rivas",
+          "items": [
+            {
+              "name": "Bebida 350ml",
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "id": "ORD-2026-1121-0012",
+          "createdAt": "2026-11-22T00:44:35.124Z",
+          "status": "pendiente_pago",
+          "total": 3500,
+          "paymentMethod": "deposito",
+          "clientName": "Constanza Rivas",
+          "items": [
+            {
+              "name": "Empanada de camarón",
+              "quantity": 1
+            }
+          ]
+        }
+      ],
+      "page": 1,
+      "size": 20,
+      "total": 7
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/orders/ORD-2026-1121-0012",
+    "estado": 200,
+    "correlationId": "efb6b756118241bbb3a1dbdea8c65246",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": {
+      "id": "ORD-2026-1121-0012",
+      "status": "pendiente_pago",
+      "items": [
+        {
+          "productId": "p-0005",
+          "name": "Empanada de camarón",
+          "unitPrice": 3500,
+          "quantity": 1
+        }
+      ],
+      "total": 3500,
+      "paymentMethod": "deposito",
+      "createdAt": "2026-11-22T00:44:35.124Z",
+      "history": [
+        {
+          "status": "pendiente_pago",
+          "at": "2026-11-22T00:44:35.124Z"
+        }
+      ]
+    }
+  },
+  {
+    "metodo": "POST",
+    "url": "https://localhost:8443/api/v1/payments/ORD-2026-1121-0012/confirmation",
+    "estado": 200,
+    "correlationId": "c50d8a51bac6467282c95ce131fa1453",
+    "idempotencyKey": null,
+    "cuerpoEnviado": {
+      "reference": "DEP-4328E195"
+    },
+    "respuesta": {
+      "orderId": "ORD-2026-1121-0012",
+      "status": "pagado",
+      "paidAt": "2026-11-22T00:44:37.066Z",
+      "receiptId": "BOL-000005"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/orders?status=pendiente_pago&page=1&size=20",
+    "estado": 200,
+    "correlationId": "49a0e9d2762746adbc3ad49115c4fe8a",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": {
+      "items": [
+        {
+          "id": "ORD-2026-0831",
+          "createdAt": "2026-08-31T20:47:00.000Z",
+          "status": "pendiente_pago",
+          "total": 6800,
+          "paymentMethod": "deposito",
+          "clientName": "Constanza Rivas",
+          "items": [
+            {
+              "name": "Empanada de pino",
+              "quantity": 2
+            },
+            {
+              "name": "Mote con huesillo",
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "id": "ORD-2026-1121-0002",
+          "createdAt": "2026-11-22T00:41:43.029Z",
+          "status": "pendiente_pago",
+          "total": 1800,
+          "paymentMethod": "deposito",
+          "clientName": "Constanza Rivas",
+          "items": [
+            {
+              "name": "Mote con huesillo",
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "id": "ORD-2026-1121-0003",
+          "createdAt": "2026-11-22T00:41:46.850Z",
+          "status": "pendiente_pago",
+          "total": 1200,
+          "paymentMethod": "deposito",
+          "clientName": "Constanza Rivas",
+          "items": [
+            {
+              "name": "Bebida 350ml",
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "id": "ORD-2026-1121-0007",
+          "createdAt": "2026-11-22T00:43:31.154Z",
+          "status": "pendiente_pago",
+          "total": 1870,
+          "paymentMethod": "deposito",
+          "clientName": "Constanza Rivas",
+          "items": [
+            {
+              "name": "Empanada de queso",
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "id": "ORD-2026-1121-0009",
+          "createdAt": "2026-11-22T00:43:49.079Z",
+          "status": "pendiente_pago",
+          "total": 1800,
+          "paymentMethod": "deposito",
+          "clientName": "Constanza Rivas",
+          "items": [
+            {
+              "name": "Mote con huesillo",
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "id": "ORD-2026-1121-0010",
+          "createdAt": "2026-11-22T00:43:52.438Z",
+          "status": "pendiente_pago",
+          "total": 1200,
+          "paymentMethod": "deposito",
+          "clientName": "Constanza Rivas",
+          "items": [
+            {
+              "name": "Bebida 350ml",
+              "quantity": 1
+            }
+          ]
+        }
+      ],
+      "page": 1,
+      "size": 20,
+      "total": 6
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/orders/ORD-2026-1121-0012/receipt",
+    "estado": 200,
+    "correlationId": "7713e8015b4b40999154daa4522600db",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": {
+      "receiptId": "BOL-000005",
+      "orderId": "ORD-2026-1121-0012",
+      "issuedAt": "2026-11-22T00:44:37.087Z",
+      "items": [
+        {
+          "name": "Empanada de camarón",
+          "quantity": 1,
+          "unitPrice": 3500
+        }
+      ],
+      "net": 2941,
+      "iva": 559,
+      "total": 3500
+    }
+  }
+]

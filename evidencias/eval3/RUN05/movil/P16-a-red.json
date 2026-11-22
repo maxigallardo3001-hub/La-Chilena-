@@ -1,0 +1,426 @@
+[
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/auth/session",
+    "estado": 401,
+    "correlationId": "32936cd47e8d4de799a7535853dbf755",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": null
+  },
+  {
+    "metodo": "POST",
+    "url": "https://localhost:8443/api/v1/auth/login",
+    "estado": 200,
+    "correlationId": "f93469cb79434c4f89e74c94a384786c",
+    "idempotencyKey": null,
+    "cuerpoEnviado": {
+      "email": "admin@lachilena.cl",
+      "password": "[oculto]"
+    },
+    "respuesta": null
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/auth/session",
+    "estado": 200,
+    "correlationId": "e3a9df435bcb40659b1f65c06194cf38",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": null
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/admin/products",
+    "estado": 200,
+    "correlationId": "11a0e6f489a34797b365c99c022bf15d",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": null
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/admin/promotions",
+    "estado": 200,
+    "correlationId": "95b8000e9ba1454897523e6ab43c7b69",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": null
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/auth/session",
+    "estado": 200,
+    "correlationId": "eb807d6a85934d2d88b8bcf058565d91",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": {
+      "user": {
+        "id": "u-demo-admin",
+        "name": "Paula Reyes",
+        "role": "administrador"
+      },
+      "mustChangePassword": "[oculto]",
+      "csrfToken": "[oculto]",
+      "expiresAt": "2026-11-22T00:53:12Z"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/admin/products",
+    "estado": 200,
+    "correlationId": "07495f87b4ad4d0087a43ab4abb92402",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": {
+      "items": [
+        {
+          "id": "p-0001",
+          "name": "Empanada de pino",
+          "category": "horno",
+          "price": 2500,
+          "description": "Carne molida, cebolla, huevo duro, aceituna y pasas. La clásica chilena.",
+          "available": true,
+          "updatedAt": "2026-11-22T00:34:36Z"
+        },
+        {
+          "id": "p-0002",
+          "name": "Empanada de queso",
+          "category": "horno",
+          "price": 2200,
+          "description": "Queso gauda derretido, horneada hasta dorar.",
+          "available": true,
+          "updatedAt": "2026-11-22T00:34:36Z"
+        },
+        {
+          "id": "p-0003",
+          "name": "Empanada napolitana",
+          "category": "horno",
+          "price": 2800,
+          "description": "Jamón, queso, tomate y orégano.",
+          "available": false,
+          "updatedAt": "2026-11-22T00:34:36Z"
+        },
+        {
+          "id": "p-0004",
+          "name": "Empanada de carne",
+          "category": "frita",
+          "price": 3500,
+          "description": "Rellena con carne molida, cebolla y ajo, frita al momento.",
+          "available": true,
+          "updatedAt": "2026-11-22T00:34:36Z"
+        },
+        {
+          "id": "p-0005",
+          "name": "Empanada de camarón",
+          "category": "frita",
+          "price": 3500,
+          "description": "Camarón, queso, cebolla y pimentón.",
+          "available": true,
+          "updatedAt": "2026-11-22T00:34:36Z"
+        },
+        {
+          "id": "p-0006",
+          "name": "Empanada de mariscos",
+          "category": "frita",
+          "price": 3900,
+          "description": "Mezcla de mariscos salteados con salsa verde.",
+          "available": true,
+          "updatedAt": "2026-11-22T00:34:36Z"
+        },
+        {
+          "id": "p-0007",
+          "name": "Mote con huesillo",
+          "category": "bebida",
+          "price": 1800,
+          "description": "Bebida tradicional bien helada.",
+          "available": true,
+          "updatedAt": "2026-11-22T00:34:36Z"
+        },
+        {
+          "id": "p-0008",
+          "name": "Bebida 350ml",
+          "category": "bebida",
+          "price": 1200,
+          "description": "A elección: Coca-Cola, Sprite o Fanta.",
+          "available": true,
+          "updatedAt": "2026-11-22T00:36:03Z"
+        }
+      ]
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/admin/promotions",
+    "estado": 200,
+    "correlationId": "1b917964a729402188667c53b5c93d8d",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": {
+      "items": [
+        {
+          "id": "pr-0001",
+          "name": "10% en empanadas de carne",
+          "description": "Descuento exclusivo para clientes registrados.",
+          "productId": "p-0004",
+          "productName": "Empanada de carne",
+          "discountPercent": 10,
+          "audience": "registrados",
+          "startsAt": "2026-11-22",
+          "endsAt": "2027-02-20",
+          "active": true
+        },
+        {
+          "id": "pr-0002",
+          "name": "15% en empanadas de queso",
+          "description": "Oferta abierta a todos los visitantes.",
+          "productId": "p-0002",
+          "productName": "Empanada de queso",
+          "discountPercent": 15,
+          "audience": "todos",
+          "startsAt": "2026-11-22",
+          "endsAt": "2027-02-20",
+          "active": true
+        }
+      ]
+    }
+  },
+  {
+    "metodo": "PUT",
+    "url": "https://localhost:8443/api/v1/admin/products/p-0008",
+    "estado": 200,
+    "correlationId": "b45fc61a41b445fb807565603f1be6bd",
+    "idempotencyKey": null,
+    "cuerpoEnviado": {
+      "name": "Bebida 350ml",
+      "category": "bebida",
+      "price": 1350,
+      "description": "A elección: Coca-Cola, Sprite o Fanta."
+    },
+    "respuesta": {
+      "id": "p-0008",
+      "name": "Bebida 350ml",
+      "category": "bebida",
+      "price": 1350,
+      "description": "A elección: Coca-Cola, Sprite o Fanta.",
+      "available": true,
+      "updatedAt": "2026-11-22T00:38:12Z"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/admin/products",
+    "estado": 200,
+    "correlationId": "0fb80ceda531483989466d3ec56707d5",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": {
+      "items": [
+        {
+          "id": "p-0001",
+          "name": "Empanada de pino",
+          "category": "horno",
+          "price": 2500,
+          "description": "Carne molida, cebolla, huevo duro, aceituna y pasas. La clásica chilena.",
+          "available": true,
+          "updatedAt": "2026-11-22T00:34:36Z"
+        },
+        {
+          "id": "p-0002",
+          "name": "Empanada de queso",
+          "category": "horno",
+          "price": 2200,
+          "description": "Queso gauda derretido, horneada hasta dorar.",
+          "available": true,
+          "updatedAt": "2026-11-22T00:34:36Z"
+        },
+        {
+          "id": "p-0003",
+          "name": "Empanada napolitana",
+          "category": "horno",
+          "price": 2800,
+          "description": "Jamón, queso, tomate y orégano.",
+          "available": false,
+          "updatedAt": "2026-11-22T00:34:36Z"
+        },
+        {
+          "id": "p-0004",
+          "name": "Empanada de carne",
+          "category": "frita",
+          "price": 3500,
+          "description": "Rellena con carne molida, cebolla y ajo, frita al momento.",
+          "available": true,
+          "updatedAt": "2026-11-22T00:34:36Z"
+        },
+        {
+          "id": "p-0005",
+          "name": "Empanada de camarón",
+          "category": "frita",
+          "price": 3500,
+          "description": "Camarón, queso, cebolla y pimentón.",
+          "available": true,
+          "updatedAt": "2026-11-22T00:34:36Z"
+        },
+        {
+          "id": "p-0006",
+          "name": "Empanada de mariscos",
+          "category": "frita",
+          "price": 3900,
+          "description": "Mezcla de mariscos salteados con salsa verde.",
+          "available": true,
+          "updatedAt": "2026-11-22T00:34:36Z"
+        },
+        {
+          "id": "p-0007",
+          "name": "Mote con huesillo",
+          "category": "bebida",
+          "price": 1800,
+          "description": "Bebida tradicional bien helada.",
+          "available": true,
+          "updatedAt": "2026-11-22T00:34:36Z"
+        },
+        {
+          "id": "p-0008",
+          "name": "Bebida 350ml",
+          "category": "bebida",
+          "price": 1350,
+          "description": "A elección: Coca-Cola, Sprite o Fanta.",
+          "available": true,
+          "updatedAt": "2026-11-22T00:38:12Z"
+        }
+      ]
+    }
+  },
+  {
+    "metodo": "PUT",
+    "url": "https://localhost:8443/api/v1/admin/products/p-0008",
+    "estado": 400,
+    "correlationId": "bfdc554e13bf4b9499a74982ad85a19d",
+    "idempotencyKey": null,
+    "cuerpoEnviado": {
+      "name": "Bebida 350ml",
+      "category": "bebida",
+      "price": 0,
+      "description": "A elección: Coca-Cola, Sprite o Fanta."
+    },
+    "respuesta": {
+      "error": {
+        "code": "VALIDATION_ERROR",
+        "message": "Datos inválidos",
+        "correlationId": "bfdc554e13bf4b9499a74982ad85a19d",
+        "fields": [
+          {
+            "field": "price",
+            "message": "Input should be greater than 0"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "metodo": "PUT",
+    "url": "https://localhost:8443/api/v1/admin/products/p-0008",
+    "estado": 200,
+    "correlationId": "098b5792e6fc44cba121782d0302ba98",
+    "idempotencyKey": null,
+    "cuerpoEnviado": {
+      "name": "Bebida 350ml",
+      "category": "bebida",
+      "price": 1200,
+      "description": "A elección: Coca-Cola, Sprite o Fanta."
+    },
+    "respuesta": {
+      "id": "p-0008",
+      "name": "Bebida 350ml",
+      "category": "bebida",
+      "price": 1200,
+      "description": "A elección: Coca-Cola, Sprite o Fanta.",
+      "available": true,
+      "updatedAt": "2026-11-22T00:38:14Z"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/admin/products",
+    "estado": 200,
+    "correlationId": "1a65d904496e4ec08a467fa6a4899ac1",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": {
+      "items": [
+        {
+          "id": "p-0001",
+          "name": "Empanada de pino",
+          "category": "horno",
+          "price": 2500,
+          "description": "Carne molida, cebolla, huevo duro, aceituna y pasas. La clásica chilena.",
+          "available": true,
+          "updatedAt": "2026-11-22T00:34:36Z"
+        },
+        {
+          "id": "p-0002",
+          "name": "Empanada de queso",
+          "category": "horno",
+          "price": 2200,
+          "description": "Queso gauda derretido, horneada hasta dorar.",
+          "available": true,
+          "updatedAt": "2026-11-22T00:34:36Z"
+        },
+        {
+          "id": "p-0003",
+          "name": "Empanada napolitana",
+          "category": "horno",
+          "price": 2800,
+          "description": "Jamón, queso, tomate y orégano.",
+          "available": false,
+          "updatedAt": "2026-11-22T00:34:36Z"
+        },
+        {
+          "id": "p-0004",
+          "name": "Empanada de carne",
+          "category": "frita",
+          "price": 3500,
+          "description": "Rellena con carne molida, cebolla y ajo, frita al momento.",
+          "available": true,
+          "updatedAt": "2026-11-22T00:34:36Z"
+        },
+        {
+          "id": "p-0005",
+          "name": "Empanada de camarón",
+          "category": "frita",
+          "price": 3500,
+          "description": "Camarón, queso, cebolla y pimentón.",
+          "available": true,
+          "updatedAt": "2026-11-22T00:34:36Z"
+        },
+        {
+          "id": "p-0006",
+          "name": "Empanada de mariscos",
+          "category": "frita",
+          "price": 3900,
+          "description": "Mezcla de mariscos salteados con salsa verde.",
+          "available": true,
+          "updatedAt": "2026-11-22T00:34:36Z"
+        },
+        {
+          "id": "p-0007",
+          "name": "Mote con huesillo",
+          "category": "bebida",
+          "price": 1800,
+          "description": "Bebida tradicional bien helada.",
+          "available": true,
+          "updatedAt": "2026-11-22T00:34:36Z"
+        },
+        {
+          "id": "p-0008",
+          "name": "Bebida 350ml",
+          "category": "bebida",
+          "price": 1200,
+          "description": "A elección: Coca-Cola, Sprite o Fanta.",
+          "available": true,
+          "updatedAt": "2026-11-22T00:38:14Z"
+        }
+      ]
+    }
+  }
+]

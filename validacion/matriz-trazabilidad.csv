@@ -1,20 +1,22 @@
 requisito,flujo,pantalla,rol,servicio_o_integracion,criterio,prueba,ejecucion,evidencia,conclusion
-RF1 RF7,F01,P01 index.html,visitante,S10 gateway → inventory,CA01,P01,RUN02 RUN03 (escritorio y móvil),evidencias/eval3/RUN0{2,3}/*/P01-* (evidencias.csv prueba P01),demostrado
-RF5 RF7,F01,P01 index.html,visitante y cliente,S10 gateway → inventory,CA02,P02,RUN02 RUN03 (escritorio y móvil),evidencias/eval3/RUN0{2,3}/*/P02-*,demostrado
-RF1,F01,P01 index.html,visitante,S10 con inventory detenido,CA03,P03,RUN02 RUN03 (escritorio y móvil),evidencias/eval3/RUN0{2,3}/*/P03-*,demostrado
-RF1 RF4,F04,P04 carrito.html,cliente,S15 gateway → orders → clients inventory payments,CA04,P04,RUN02 RUN03 (escritorio y móvil),evidencias/eval3/RUN0{2,3}/*/P04-* y P04-persistencia.json,demostrado
-RF2 RF8,F09,P09 ventas.html,cajero,S20 S22 gateway → payments → orders,CA05,P05,RUN02 RUN03 (escritorio y móvil),evidencias/eval3/RUN0{2,3}/*/P05-* y P05-persistencia.json,demostrado
-RF1,F04,P04 carrito.html,cliente,S15 con Idempotency-Key,CA06,P06,RUN02 RUN03 (escritorio y móvil),evidencias/eval3/RUN0{2,3}/*/P06-* (pedidosConLaMismaLlave = 1),demostrado
-RF4,F09,P09 ventas.html,cliente (rol sin permiso),S20 denegado en el gateway,CA07,P07,RUN02 RUN03 (escritorio y móvil),evidencias/eval3/RUN0{2,3}/*/P07-*,demostrado
-RF1,F04,P04 carrito.html,cliente,S15 con payments detenido,CA08,P08,RUN02 RUN03 (escritorio y móvil),evidencias/eval3/RUN0{2,3}/*/P08-*,demostrado
-RF1 RF8 M8,F05,P05 mis-pedidos.html,cliente,GQL misPedidos y resumenPedido → orders inventory payments,CA09,P09,RUN02 RUN03 (escritorio y móvil),evidencias/eval3/RUN0{2,3}/*/P09-*,demostrado
-RF12,F05 F02,P05 mis-pedidos.html y P02 login.html,visitante y cliente ajeno,S03 GQL S17,CA10,P10,RUN02 RUN03 (escritorio y móvil),evidencias/eval3/RUN0{2,3}/*/P10-*,demostrado
-M8,F05,P05 mis-pedidos.html,cliente,GQL límite de costo,CA11,P11,RUN02 RUN03 (escritorio y móvil),evidencias/eval3/RUN0{2,3}/*/P11-*,demostrado
-M8,F05,P05 mis-pedidos.html,cliente,GQL con payments detenido,CA12,P12,RUN01 (fallida) RUN02 RUN03 (aprobada),evidencias/eval3/RUN01/*/P12-* (fallo) y RUN0{2,3}/*/P12-*; incidencias INC-03,demostrado tras INC-03
-RNF-R,F01 F04 F05 F09,todas las de los recorridos,todos,mismo backend,CA01-CA12 en ambos viewports,P01-P12,RUN02 RUN03 móvil 390x844 emulado,evidencias/eval3/RUN0{2,3}/movil/*,demostrado con emulación
-RF3,F06,P05 mis-pedidos.html y P11 reportes.html,cliente y administrador,S18 → orders → payments,sin CA propio,RG2 (e2e V15),regresión v3.0,validacion/regresion/v3.0/e2e.log,parcialmente demostrado
-RF5 RF6 RF11,F03 F08,P03 registro.html y P07 admin-clientes.html,visitante y administrador,S04 S05 → clients → mailcheck-sim y auth,sin CA propio,RG1 RG2,regresión v3.0,validacion/regresion/v3.0/e2e.log y ui.log,parcialmente demostrado
-RF9,F12,P11 reportes.html,administrador y dueño,S24 → orders,sin CA propio,RG1 RG2,regresión v3.0,validacion/regresion/v3.0/ui.log y e2e.log,parcialmente demostrado
-RF10,F07 F08 F13,P06 P07 P08 y Mis datos,administrador y cliente,S11-S14 S25-S28 S30-S33 S06-S09,sin CA propio,RG1 RG2,regresión v3.0,validacion/regresion/v3.0/ui.log y e2e.log,parcialmente demostrado
-RF13,F11,P10 despacho.html,despacho,S19 S23 → orders,sin CA propio,RG1 RG2,regresión v3.0,validacion/regresion/v3.0/ui.log y e2e.log,parcialmente demostrado
-RF2 RF4,F10,sin pantalla,proveedor (doble),S21 webhook HMAC → payments,sin CA propio,RG2 (e2e V8 V9),regresión v3.0,validacion/regresion/v3.0/e2e.log,parcialmente demostrado (contrato simulado)
+RF1 RF7,F01,P01 index.html,visitante,S10 gateway → inventory,CA01,P01,RUN05 RUN06 (escritorio y móvil),evidencias/eval3/RUN0{5,6}/*/P01-* (evidencias.csv prueba P01),demostrado
+RF5 RF7,F01,P01 index.html,visitante y cliente,S10 gateway → inventory,CA02,P02,RUN05 RUN06 (escritorio y móvil),evidencias/eval3/RUN0{5,6}/*/P02-*,demostrado
+RF1,F01,P01 index.html,visitante,S10 con inventory detenido,CA03,P03,RUN05 RUN06 (escritorio y móvil),evidencias/eval3/RUN0{5,6}/*/P03-*,demostrado
+RF1 RF4,F04,P04 carrito.html,cliente,S15 gateway → orders → clients inventory payments,CA04,P04,RUN05 RUN06 (escritorio y móvil),evidencias/eval3/RUN0{5,6}/*/P04-* y P04-persistencia.json,demostrado
+RF2 RF8,F09,P09 ventas.html,cajero,S20 S22 gateway → payments → orders,CA05,P05,RUN05 RUN06 (escritorio y móvil),evidencias/eval3/RUN0{5,6}/*/P05-*,demostrado
+RF1,F04,P04 carrito.html,cliente,S15 con Idempotency-Key,CA06,P06,RUN05 RUN06 (escritorio y móvil),evidencias/eval3/RUN0{5,6}/*/P06-* (pedidosConLaMismaLlave = 1),demostrado
+RF4,F09,P09 ventas.html,cliente (rol sin permiso),S20 denegado en el gateway,CA07,P07,RUN05 RUN06 (escritorio y móvil),evidencias/eval3/RUN0{5,6}/*/P07-*,demostrado
+RF1,F04,P04 carrito.html,cliente,S15 con payments detenido,CA08,P08,RUN05 RUN06 (escritorio y móvil),evidencias/eval3/RUN0{5,6}/*/P08-*,demostrado
+RF1 RF8 M8,F05,P05 mis-pedidos.html,cliente,GQL misPedidos y resumenPedido → orders inventory payments,CA09,P09,RUN05 RUN06 (escritorio y móvil),evidencias/eval3/RUN0{5,6}/*/P09-*,demostrado
+RF12,F05 F02,P05 mis-pedidos.html y P02 login.html,visitante y cliente ajeno,S03 GQL S17,CA10,P10,RUN05 RUN06 (escritorio y móvil),evidencias/eval3/RUN0{5,6}/*/P10-*,demostrado
+M8,F05,P05 mis-pedidos.html,cliente,GQL límite de costo,CA11,P11,RUN05 RUN06 (escritorio y móvil),evidencias/eval3/RUN0{5,6}/*/P11-*,demostrado
+M8,F05,P05 mis-pedidos.html,cliente,GQL con payments detenido,CA12,P12,RUN01 (fallida) RUN05 RUN06 (aprobada),evidencias/eval3/RUN01/*/P12-* (fallo) y RUN0{5,6}/*/P12-*; INC-03,demostrado tras INC-03
+RF3,F06,P05 mis-pedidos.html,cliente,S18 → orders → payments,CA13,P13,RUN05 RUN06 (escritorio y móvil),evidencias/eval3/RUN0{5,6}/*/P13-* y P13-persistencia.json,demostrado
+RF5 RF6,F03 F08,P03 registro.html y P07 admin-clientes.html,visitante y administrador,S05 S04 → clients → mailcheck-sim y auth; Mailpit,CA14,P14,RUN05 RUN06 (escritorio y móvil),evidencias/eval3/RUN0{5,6}/*/P14-* y P14-persistencia.json,demostrado
+RF11,F03,P03 registro.html,visitante,S05 → clients → mailcheck-sim (doble),CA14,P14,RUN05 RUN06 (escritorio y móvil),evidencias/eval3/RUN0{5,6}/*/P14-*,parcialmente demostrado (validador simulado)
+RF9,F12,P11 reportes.html,dueño y cajero,S24 → orders,CA15,P15,RUN04 (fallida) RUN05 RUN06 (aprobada),evidencias/eval3/RUN04/*/P15-* (fallo) y RUN0{5,6}/*/P15-*; INC-04,demostrado tras INC-04
+RF7 RF10,F07,P06 admin-productos.html y P01 index.html,administrador y visitante,S30 → inventory,CA16,P16,RUN05 RUN06 (escritorio y móvil),evidencias/eval3/RUN0{5,6}/*/P16-* y P16-persistencia.json,demostrado
+RF2 RF13,F11,P10 despacho.html y P05 mis-pedidos.html,cliente cajero y despacho,S15 S20 S23 → orders payments,CA17,P17,RUN05 RUN06 (escritorio y móvil),evidencias/eval3/RUN0{5,6}/*/P17-* y P17-persistencia.json,demostrado
+RF10 RF12,F08,P08 admin-usuarios.html P02 login.html y P09 ventas.html,administrador y cajero nuevo,S08 S29 → auth → notifications; Mailpit,CA18,P18,RUN05 RUN06 (escritorio y móvil),evidencias/eval3/RUN0{5,6}/*/P18-* y P18-persistencia.json,demostrado
+RNF-R,todos los recorridos,todas las de los recorridos,todos,mismo backend,CA01-CA18 en ambos viewports,P01-P18,RUN05 RUN06 móvil 390x844 emulado,evidencias/eval3/RUN0{5,6}/movil/*,demostrado con emulación
+RF2 RF4,F10,sin pantalla,proveedor (doble),S21 webhook HMAC → payments,regresión,RG2 (e2e V8 V9),regresión v3.1,validacion/regresion/v3.1/e2e.log,limitado al contrato simulado

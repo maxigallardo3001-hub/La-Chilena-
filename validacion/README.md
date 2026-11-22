@@ -10,7 +10,6 @@ Integración frontend–backend de *La Chilena* y su validación basada en evide
 | 4. Ejecución y evidencias | [`ejecuciones.csv`](ejecuciones.csv), [`evidencias.csv`](evidencias.csv), `../evidencias/eval3/` | Registro de cada ejecución (`RUNxx`) por prueba y viewport, e índice numerado de evidencias (`E001`…) con su ruta y vínculo. |
 | 5. Corrección | [`incidencias.csv`](incidencias.csv), `incidencias/` | Incidencias con evidencia de origen, causa, corrección, versión y re-ejecución. |
 | 6. Resultados y conclusiones | [`03-resultados.md`](03-resultados.md), [`matriz-trazabilidad.csv`](matriz-trazabilidad.csv) | Conteos, indicadores, conclusiones por flujo, amenazas a la validez y pendientes. |
-| 7. Defensa y video | [`04-defensa-y-video.md`](04-defensa-y-video.md) | Guion de la defensa y del video de evidencia por contenedor. |
 
 ## Cómo repetir la validación
 

@@ -1,0 +1,200 @@
+[
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/auth/session",
+    "estado": 401,
+    "correlationId": "b009979aa77d4c209720704ab9444658",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": null
+  },
+  {
+    "metodo": "POST",
+    "url": "https://localhost:8443/api/v1/auth/login",
+    "estado": 200,
+    "correlationId": "39a0304dd0684abaa0882278d806da38",
+    "idempotencyKey": null,
+    "cuerpoEnviado": {
+      "email": "dueno@lachilena.cl",
+      "password": "[oculto]"
+    },
+    "respuesta": null
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/auth/session",
+    "estado": 200,
+    "correlationId": "699722a1d83e4efc8a7741d12fdc17a1",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": null
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/reports/sales?from=2026-08-24&to=2026-11-22&size=50",
+    "estado": 200,
+    "correlationId": "6f29e2b65a184cd9aefa389aae597d45",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": null
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/auth/session",
+    "estado": 200,
+    "correlationId": "ed5e4b817f86430a96148cde049e42ac",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": {
+      "user": {
+        "id": "u-demo-dueno",
+        "name": "Fernanda Ibáñez",
+        "role": "dueno"
+      },
+      "mustChangePassword": "[oculto]",
+      "csrfToken": "[oculto]",
+      "expiresAt": "2026-11-22T00:50:58Z"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/reports/sales?from=2026-08-24&to=2026-11-22&size=50",
+    "estado": 200,
+    "correlationId": "2311dea8b0644bfeb97b3915bf87e622",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": {
+      "period": {
+        "from": "2026-08-24",
+        "to": "2026-11-22"
+      },
+      "kpis": {
+        "orders": 1,
+        "revenue": 8150,
+        "averageTicket": 8150,
+        "cancelled": 1
+      },
+      "byProduct": [
+        {
+          "productId": "p-0001",
+          "name": "Empanada de pino",
+          "units": 2,
+          "revenue": 5000
+        },
+        {
+          "productId": "p-0004",
+          "name": "Empanada de carne",
+          "units": 1,
+          "revenue": 3150
+        }
+      ],
+      "orders": [
+        {
+          "id": "ORD-2026-1121-0004",
+          "createdAt": "2026-11-22T00:35:42.056Z",
+          "clientName": "Constanza Rivas",
+          "status": "anulado",
+          "total": 3900
+        },
+        {
+          "id": "ORD-2026-1121-0003",
+          "createdAt": "2026-11-22T00:35:28.268Z",
+          "clientName": "Constanza Rivas",
+          "status": "pendiente_pago",
+          "total": 1200
+        },
+        {
+          "id": "ORD-2026-1121-0002",
+          "createdAt": "2026-11-22T00:35:24.911Z",
+          "clientName": "Constanza Rivas",
+          "status": "pendiente_pago",
+          "total": 1800
+        },
+        {
+          "id": "ORD-2026-1121-0001",
+          "createdAt": "2026-11-22T00:35:16.727Z",
+          "clientName": "Constanza Rivas",
+          "status": "pagado",
+          "total": 8150
+        },
+        {
+          "id": "ORD-2026-0831",
+          "createdAt": "2026-08-31T20:47:00.000Z",
+          "clientName": "Constanza Rivas",
+          "status": "pendiente_pago",
+          "total": 6800
+        }
+      ],
+      "page": 1,
+      "size": 50,
+      "total": 5
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/reports/sales?from=2026-11-21&to=2026-11-21&size=50",
+    "estado": 200,
+    "correlationId": "4dbf36e63d0e47baa42b073a86263339",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": {
+      "period": {
+        "from": "2026-11-21",
+        "to": "2026-11-21"
+      },
+      "kpis": {
+        "orders": 1,
+        "revenue": 8150,
+        "averageTicket": 8150,
+        "cancelled": 1
+      },
+      "byProduct": [
+        {
+          "productId": "p-0001",
+          "name": "Empanada de pino",
+          "units": 2,
+          "revenue": 5000
+        },
+        {
+          "productId": "p-0004",
+          "name": "Empanada de carne",
+          "units": 1,
+          "revenue": 3150
+        }
+      ],
+      "orders": [
+        {
+          "id": "ORD-2026-1121-0004",
+          "createdAt": "2026-11-22T00:35:42.056Z",
+          "clientName": "Constanza Rivas",
+          "status": "anulado",
+          "total": 3900
+        },
+        {
+          "id": "ORD-2026-1121-0003",
+          "createdAt": "2026-11-22T00:35:28.268Z",
+          "clientName": "Constanza Rivas",
+          "status": "pendiente_pago",
+          "total": 1200
+        },
+        {
+          "id": "ORD-2026-1121-0002",
+          "createdAt": "2026-11-22T00:35:24.911Z",
+          "clientName": "Constanza Rivas",
+          "status": "pendiente_pago",
+          "total": 1800
+        },
+        {
+          "id": "ORD-2026-1121-0001",
+          "createdAt": "2026-11-22T00:35:16.727Z",
+          "clientName": "Constanza Rivas",
+          "status": "pagado",
+          "total": 8150
+        }
+      ],
+      "page": 1,
+      "size": 50,
+      "total": 4
+    }
+  }
+]

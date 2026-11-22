@@ -1,0 +1,3 @@
+{
+  "auth.accounts {\"email\": \"p18-6a9783b1@example.cl\"}": "[{\"_id\":\"8b53b406-3adf-4fcf-8c7c-506506cf6a6d\",\"role\":\"cajero\",\"active\":true,\"mustChangePassword\":false}]"
+}

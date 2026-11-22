@@ -19,11 +19,11 @@ El expediente completo está en [`validacion/`](validacion/README.md). Ahí se e
 
 | Punto | Resumen |
 |---|---|
-| Versión inicial y final | `v3.0-base` (`3c69ea7`), la versión integrada entregada en la Unidad 2, y `v3.0` (`96622f8`), la versión evaluada. |
+| Versión inicial y final | `v3.0-base` (`3c69ea7`), la versión integrada entregada en la Unidad 2, y `v3.1` (`ede754d`), la versión evaluada. |
 | Cambio de arquitectura | El frontend pasa a su propio contenedor (`frontend`, nginx, `https://localhost:8080`) y llama al API Gateway en `https://localhost:8443` con CORS restringido a ese origen y cookie `__Host-sid` con `credentials: 'include'`. **Motivo:** separar el componente frontend del API Gateway, para poder verificar en el navegador que la pantalla llama al gateway, y aislar el servidor de las pantallas del enrutamiento de la API. |
 | Trazabilidad | Cada solicitud recibe un `X-Correlation-Id`, que aparece en los logs del gateway (`auth_validation`, `route_forwarded`), de `auth` (`session_validation`), de cada servicio (`service_call_verified` contra Vault, `identity_accepted`) y de cada acceso a MongoDB (`db_read`, `db_write`). `infra/scripts/trazar.ps1` muestra esa secuencia por contenedor. |
-| Recorridos críticos | Catálogo (lectura), pedido con confirmación de pago (cambio de estado), Mis pedidos por GraphQL (acceso protegido y agregación); 12 pruebas con éxito, rechazo, fallo y recuperación. |
-| Resultado | `v3.0`: 48/48 ejecuciones de recorridos críticos aprobadas (2 ejecuciones independientes × escritorio y móvil emulado) y regresión completa aprobada. Se registraron y corrigieron 3 incidencias (`INC-01` a `INC-03`). Logro demostrado: 60 % de los requisitos con criterio propio; el resto queda parcialmente demostrado por regresión. |
+| Recorridos críticos y demás flujos | Tres recorridos críticos: catálogo (lectura), pedido con confirmación de pago (cambio de estado) y Mis pedidos por GraphQL (acceso protegido y agregación), con 12 pruebas de éxito, rechazo, fallo y recuperación. Otras 6 pruebas cubren anulación, registro propio y asistido, reporte, mantenedores, despacho y alta de personal. Son 18 criterios en total (`CA01`–`CA18`). |
+| Resultado | En `v3.1` se aprobaron las 72 ejecuciones (18 pruebas × 2 ejecuciones independientes × escritorio y móvil emulado) y la regresión completa. Se registraron, corrigieron y re-ejecutaron 4 incidencias (`INC-01` a `INC-04`), entre ellas el reporte de ventas calculado en UTC. Cobertura del diseño: 100 %. Logro demostrado: 93,3 %; `RF11` queda parcial porque el validador de correos es un doble de prueba. |
 
 ## Resumen de Avances y Brechas Resueltas
 

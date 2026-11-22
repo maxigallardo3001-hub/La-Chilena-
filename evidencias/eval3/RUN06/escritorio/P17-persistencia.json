@@ -1,0 +1,5 @@
+{
+  "pedido": "{\"_id\":\"ORD-2026-1121-0005\",\"status\":\"entregado\",\"paymentMethod\":\"deposito\",\"total\":3500,\"idempotencyKey\":\"433bfa33b01044a58fbd392dd2e1cee3\",\"createdAt\":{\"$date\":\"2026-11-22T00:42:24.910Z\"},\"history\":[{\"status\":\"pendiente_pago\"},{\"status\":\"pagado\"},{\"status\":\"en_preparacion\"},{\"status\":\"despachado\"},{\"status\":\"entregado\"}]}",
+  "cobro": "{\"orderId\":\"ORD-2026-1121-0005\",\"method\":\"deposito\",\"amount\":3500,\"status\":\"confirmado\"}",
+  "boleta": "{\"_id\":\"BOL-000003\",\"orderId\":\"ORD-2026-1121-0005\",\"issuedAt\":{\"$date\":\"2026-11-22T00:42:26.778Z\"},\"net\":2941,\"iva\":559,\"total\":3500}"
+}

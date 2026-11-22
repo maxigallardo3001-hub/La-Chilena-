@@ -1,0 +1,38 @@
+[
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/auth/session",
+    "estado": 401,
+    "correlationId": "6fba528c85424458ba9cced0e9d959c3",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": {
+      "error": {
+        "code": "UNAUTHENTICATED",
+        "message": "Se requiere una sesión válida",
+        "correlationId": "6fba528c85424458ba9cced0e9d959c3"
+      }
+    }
+  },
+  {
+    "metodo": "POST",
+    "url": "https://localhost:8443/api/v1/auth/login",
+    "estado": 200,
+    "correlationId": "b650751c042d4fa6936f4585eb1f7a26",
+    "idempotencyKey": null,
+    "cuerpoEnviado": {
+      "email": "p18-77d5faef@example.cl",
+      "password": "[oculto]"
+    },
+    "respuesta": {
+      "user": {
+        "id": "efcef9bd-be68-4092-9628-7beafa6c8005",
+        "name": "Cajero de Prueba",
+        "role": "cajero"
+      },
+      "mustChangePassword": "[oculto]",
+      "csrfToken": "[oculto]",
+      "expiresIn": 900
+    }
+  }
+]

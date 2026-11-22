@@ -1,0 +1,346 @@
+[
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/auth/session",
+    "estado": 401,
+    "correlationId": "41f7c00773244c64b0e5e60c784990f1",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": null
+  },
+  {
+    "metodo": "POST",
+    "url": "https://localhost:8443/api/v1/auth/login",
+    "estado": 200,
+    "correlationId": "d0c3ffb7644b4d5e8814b110781d2eb2",
+    "idempotencyKey": null,
+    "cuerpoEnviado": {
+      "email": "constanza@gmail.com",
+      "password": "[oculto]"
+    },
+    "respuesta": null
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/auth/session",
+    "estado": 200,
+    "correlationId": "6397ec945ab24b7ab657848f1f87420b",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": null
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/products",
+    "estado": 200,
+    "correlationId": "db713481dd064491bc495de83a2bad99",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": null
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/auth/session",
+    "estado": 200,
+    "correlationId": "58d19df56c6f4c74ae226881b160434a",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": {
+      "user": {
+        "id": "c-demo-01",
+        "name": "Constanza Rivas",
+        "role": "cliente"
+      },
+      "mustChangePassword": "[oculto]",
+      "csrfToken": "[oculto]",
+      "expiresAt": "2026-11-22T00:59:03Z"
+    }
+  },
+  {
+    "metodo": "POST",
+    "url": "https://localhost:8443/api/v1/graphql",
+    "estado": 200,
+    "correlationId": "f17eaa09f51d484cbe48f0adea3dc4e5",
+    "idempotencyKey": null,
+    "cuerpoEnviado": {
+      "operationName": "MisPedidos",
+      "query": "\n  query MisPedidos($estado: EstadoPedido, $primeros: Int, $despues: String) {\n    misPedidos(estado: $estado, primeros: $primeros, despues: $despues) {\n      edges {\n        cursor\n        node {\n          id\n          creadoEn\n          estado\n          total\n          puedeAnular\n          items {\n            nombre\n            cantidad\n            precioUnitario\n            producto {\n              descripcion\n              disponible\n            }\n          }\n        }\n      }\n      pageInfo {\n        hasNextPage\n        endCursor\n      }\n    }\n  }\n",
+      "variables": {
+        "primeros": 10
+      }
+    },
+    "respuesta": {
+      "data": {
+        "misPedidos": {
+          "edges": [
+            {
+              "cursor": "MjAyNi0xMS0yMlQwMDo0Mzo1Mi40MzhafE9SRC0yMDI2LTExMjEtMDAxMA==",
+              "node": {
+                "id": "ORD-2026-1121-0010",
+                "creadoEn": "2026-11-22T00:43:52.438Z",
+                "estado": "PENDIENTE_PAGO",
+                "total": 1200,
+                "puedeAnular": true,
+                "items": [
+                  {
+                    "nombre": "Bebida 350ml",
+                    "cantidad": 1,
+                    "precioUnitario": 1200,
+                    "producto": {
+                      "descripcion": "A elección: Coca-Cola, Sprite o Fanta.",
+                      "disponible": true
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "cursor": "MjAyNi0xMS0yMlQwMDo0Mzo0OS4wNzlafE9SRC0yMDI2LTExMjEtMDAwOQ==",
+              "node": {
+                "id": "ORD-2026-1121-0009",
+                "creadoEn": "2026-11-22T00:43:49.079Z",
+                "estado": "PENDIENTE_PAGO",
+                "total": 1800,
+                "puedeAnular": true,
+                "items": [
+                  {
+                    "nombre": "Mote con huesillo",
+                    "cantidad": 1,
+                    "precioUnitario": 1800,
+                    "producto": {
+                      "descripcion": "Bebida tradicional bien helada.",
+                      "disponible": true
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "cursor": "MjAyNi0xMS0yMlQwMDo0Mzo0MC44MTRafE9SRC0yMDI2LTExMjEtMDAwOA==",
+              "node": {
+                "id": "ORD-2026-1121-0008",
+                "creadoEn": "2026-11-22T00:43:40.814Z",
+                "estado": "PAGADO",
+                "total": 8150,
+                "puedeAnular": true,
+                "items": [
+                  {
+                    "nombre": "Empanada de pino",
+                    "cantidad": 2,
+                    "precioUnitario": 2500,
+                    "producto": {
+                      "descripcion": "Carne molida, cebolla, huevo duro, aceituna y pasas. La clásica chilena.",
+                      "disponible": true
+                    }
+                  },
+                  {
+                    "nombre": "Empanada de carne",
+                    "cantidad": 1,
+                    "precioUnitario": 3150,
+                    "producto": {
+                      "descripcion": "Rellena con carne molida, cebolla y ajo, frita al momento.",
+                      "disponible": true
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "cursor": "MjAyNi0xMS0yMlQwMDo0MzozMS4xNTRafE9SRC0yMDI2LTExMjEtMDAwNw==",
+              "node": {
+                "id": "ORD-2026-1121-0007",
+                "creadoEn": "2026-11-22T00:43:31.154Z",
+                "estado": "PENDIENTE_PAGO",
+                "total": 1870,
+                "puedeAnular": true,
+                "items": [
+                  {
+                    "nombre": "Empanada de queso",
+                    "cantidad": 1,
+                    "precioUnitario": 1870,
+                    "producto": {
+                      "descripcion": "Queso gauda derretido, horneada hasta dorar.",
+                      "disponible": true
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "cursor": "MjAyNi0xMS0yMlQwMDo0MjoyNC45MTBafE9SRC0yMDI2LTExMjEtMDAwNQ==",
+              "node": {
+                "id": "ORD-2026-1121-0005",
+                "creadoEn": "2026-11-22T00:42:24.910Z",
+                "estado": "ENTREGADO",
+                "total": 3500,
+                "puedeAnular": false,
+                "items": [
+                  {
+                    "nombre": "Empanada de camarón",
+                    "cantidad": 1,
+                    "precioUnitario": 3500,
+                    "producto": {
+                      "descripcion": "Camarón, queso, cebolla y pimentón.",
+                      "disponible": true
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "cursor": "MjAyNi0xMS0yMlQwMDo0MjowMC42NDBafE9SRC0yMDI2LTExMjEtMDAwNA==",
+              "node": {
+                "id": "ORD-2026-1121-0004",
+                "creadoEn": "2026-11-22T00:42:00.640Z",
+                "estado": "ANULADO",
+                "total": 3900,
+                "puedeAnular": false,
+                "items": [
+                  {
+                    "nombre": "Empanada de mariscos",
+                    "cantidad": 1,
+                    "precioUnitario": 3900,
+                    "producto": {
+                      "descripcion": "Mezcla de mariscos salteados con salsa verde.",
+                      "disponible": true
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "cursor": "MjAyNi0xMS0yMlQwMDo0MTo0Ni44NTBafE9SRC0yMDI2LTExMjEtMDAwMw==",
+              "node": {
+                "id": "ORD-2026-1121-0003",
+                "creadoEn": "2026-11-22T00:41:46.850Z",
+                "estado": "PENDIENTE_PAGO",
+                "total": 1200,
+                "puedeAnular": true,
+                "items": [
+                  {
+                    "nombre": "Bebida 350ml",
+                    "cantidad": 1,
+                    "precioUnitario": 1200,
+                    "producto": {
+                      "descripcion": "A elección: Coca-Cola, Sprite o Fanta.",
+                      "disponible": true
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "cursor": "MjAyNi0xMS0yMlQwMDo0MTo0My4wMjlafE9SRC0yMDI2LTExMjEtMDAwMg==",
+              "node": {
+                "id": "ORD-2026-1121-0002",
+                "creadoEn": "2026-11-22T00:41:43.029Z",
+                "estado": "PENDIENTE_PAGO",
+                "total": 1800,
+                "puedeAnular": true,
+                "items": [
+                  {
+                    "nombre": "Mote con huesillo",
+                    "cantidad": 1,
+                    "precioUnitario": 1800,
+                    "producto": {
+                      "descripcion": "Bebida tradicional bien helada.",
+                      "disponible": true
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "cursor": "MjAyNi0xMS0yMlQwMDo0MTozNC44MDNafE9SRC0yMDI2LTExMjEtMDAwMQ==",
+              "node": {
+                "id": "ORD-2026-1121-0001",
+                "creadoEn": "2026-11-22T00:41:34.803Z",
+                "estado": "PAGADO",
+                "total": 8150,
+                "puedeAnular": true,
+                "items": [
+                  {
+                    "nombre": "Empanada de pino",
+                    "cantidad": 2,
+                    "precioUnitario": 2500,
+                    "producto": {
+                      "descripcion": "Carne molida, cebolla, huevo duro, aceituna y pasas. La clásica chilena.",
+                      "disponible": true
+                    }
+                  },
+                  {
+                    "nombre": "Empanada de carne",
+                    "cantidad": 1,
+                    "precioUnitario": 3150,
+                    "producto": {
+                      "descripcion": "Rellena con carne molida, cebolla y ajo, frita al momento.",
+                      "disponible": true
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "cursor": "MjAyNi0wOC0zMVQyMDo0NzowMC4wMDBafE9SRC0yMDI2LTA4MzE=",
+              "node": {
+                "id": "ORD-2026-0831",
+                "creadoEn": "2026-08-31T20:47:00.000Z",
+                "estado": "PENDIENTE_PAGO",
+                "total": 6800,
+                "puedeAnular": true,
+                "items": [
+                  {
+                    "nombre": "Empanada de pino",
+                    "cantidad": 2,
+                    "precioUnitario": 2500,
+                    "producto": {
+                      "descripcion": "Carne molida, cebolla, huevo duro, aceituna y pasas. La clásica chilena.",
+                      "disponible": true
+                    }
+                  },
+                  {
+                    "nombre": "Mote con huesillo",
+                    "cantidad": 1,
+                    "precioUnitario": 1800,
+                    "producto": {
+                      "descripcion": "Bebida tradicional bien helada.",
+                      "disponible": true
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "pageInfo": {
+            "hasNextPage": true,
+            "endCursor": "MjAyNi0wOC0zMVQyMDo0NzowMC4wMDBafE9SRC0yMDI2LTA4MzE="
+          }
+        }
+      }
+    }
+  },
+  {
+    "metodo": "POST",
+    "url": "https://localhost:8443/api/v1/graphql",
+    "estado": 400,
+    "correlationId": "5e1f29b6ecf24b8eac4ad8a8b611287f",
+    "idempotencyKey": null,
+    "cuerpoEnviado": {
+      "operationName": "MisPedidos",
+      "query": "query MisPedidos($n: Int) { misPedidos(primeros: $n) { edges { node { id estado total puedeAnular items { nombre cantidad precioUnitario producto { descripcion disponible } } } } pageInfo { hasNextPage } } }",
+      "variables": {
+        "n": 20
+      }
+    },
+    "respuesta": {
+      "errors": [
+        {
+          "message": "La consulta supera el costo máximo de 200",
+          "extensions": {
+            "code": "QUERY_TOO_COSTLY"
+          }
+        }
+      ]
+    }
+  }
+]

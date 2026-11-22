@@ -1,0 +1,44 @@
+RG3 - v3.1 (2026-11-21T21:54:54-03:00)
+$ node --test tests/frontend-api.test.js
+✔ el login guarda solo el token CSRF y el usuario en memoria, y envía la cookie al gateway con credentials include (2.4107ms)
+✔ el token CSRF se envía solo en los verbos que modifican datos (1.3652ms)
+✔ un 401 limpia el estado local y avisa a la pantalla (0.876ms)
+✔ mensajes para el usuario según el estado (0.7137ms)
+✔ el cambio de contraseña obligatorio conserva el mensaje del servidor (0.476ms)
+✔ session() devuelve null sin sesión y logout limpia aunque la sesión ya no exista (0.4861ms)
+✔ una caída de red se informa como estado 0 (0.4508ms)
+✔ las llaves de idempotencia son únicas y válidas para el gateway (8.0181ms)
+ℹ tests 8
+ℹ pass 8
+ℹ fail 0
+
+$ cd services/graphql && npm ci && npm test
+✔ la consulta de Mis pedidos tiene profundidad 5, el máximo permitido (1.6543ms)
+✔ una consulta de 6 niveles se mide como 6 (se rechazaría con máximo 5) (0.2768ms)
+✔ los campos escalares no suman profundidad (0.8366ms)
+✔ los fragmentos cuentan y un ciclo no cuelga la validación (0.2543ms)
+✔ el costo crece con el tamaño de página y la consulta normal del frontend cabe en 200 (0.4877ms)
+✔ una página de 20 con todos los campos supera el costo máximo de 200 (0.1465ms)
+✔ un tamaño de página absurdo se limita a 20 al calcular el costo (0.1386ms)
+✔ sin primeros se usa la página por defecto de 10 (0.1449ms)
+✔ con primeros como variable se usa el valor real de la solicitud (0.2543ms)
+✔ una variable ausente usa la página por defecto y una enorme se limita a 20 (0.3974ms)
+✔ el cursor de cada pedido usa base64 URL-safe con relleno, igual que orders (2.1218ms)
+✔ toPedido traduce estado, puedeAnular e ítems (1.8485ms)
+✔ misPedidos: un rol distinto de cliente recibe FORBIDDEN y no se llama a orders (1.1952ms)
+✔ misPedidos: primeros fuera de rango da BAD_USER_INPUT sin llamar a orders (0.3598ms)
+✔ misPedidos: arma la consulta, reenvía la identidad y devuelve la conexión (0.6072ms)
+✔ misPedidos: si orders no responde, falla completo con SERVICE_UNAVAILABLE (0.3444ms)
+✔ el DataLoader agrupa todos los productos de la solicitud en una sola llamada a inventory (1.7373ms)
+✔ con inventory caído, producto falla con SERVICE_UNAVAILABLE y el resto del pedido sigue disponible (0.6446ms)
+✔ un producto que ya no existe devuelve null (0.3855ms)
+✔ resumenPedido: 403 de orders se traduce en FORBIDDEN y 404 en NOT_FOUND (0.7159ms)
+✔ resumenPedido: un identificador con caracteres raros no llega a orders (0.3099ms)
+✔ direccionEntrega: solo cliente y despacho; el cajero recibe FORBIDDEN (0.3618ms)
+✔ pago: despacho recibe FORBIDDEN, un cobro inexistente da null y uno existente se traduce (0.6382ms)
+ℹ tests 23
+ℹ pass 23
+ℹ fail 0
+
+$ pip-audit -r requirements.txt
+No known vulnerabilities found
