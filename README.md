@@ -25,6 +25,22 @@ El expediente completo está en [`validacion/`](validacion/README.md). Ahí se e
 | Recorridos críticos y demás flujos | Tres recorridos críticos: catálogo (lectura), pedido con confirmación de pago (cambio de estado) y Mis pedidos por GraphQL (acceso protegido y agregación), con 12 pruebas de éxito, rechazo, fallo y recuperación. Otras 6 pruebas cubren anulación, registro propio y asistido, reporte, mantenedores, despacho y alta de personal. Son 18 criterios en total (`CA01`–`CA18`). |
 | Resultado | En `v3.1` se aprobaron las 72 ejecuciones (18 pruebas × 2 ejecuciones independientes × escritorio y móvil emulado) y la regresión completa. Se registraron, corrigieron y re-ejecutaron 4 incidencias (`INC-01` a `INC-04`), entre ellas el reporte de ventas calculado en UTC. Cobertura del diseño: 100 %. Logro demostrado: 93,3 %; `RF11` queda parcial porque el validador de correos es un doble de prueba. |
 
+## Uso de Inteligencia Artificial
+
+En el desarrollo de este proyecto se utilizó el modelo de lenguaje Claude (Anthropic, 2026a), a través de la herramienta de programación Claude Code (Anthropic, 2026b), como asistente para:
+
+- escribir y revisar código del backend, del frontend y de las pruebas automatizadas;
+- diagnosticar errores encontrados al ejecutar el sistema;
+- redactar la documentación técnica y el expediente de validación.
+
+Todo el contenido generado fue revisado, ejecutado y validado por el autor con las pruebas descritas en este informe. Las decisiones de diseño, los resultados registrados y su interpretación son responsabilidad del autor. No se utilizaron otras herramientas de inteligencia artificial.
+
+### Referencias
+
+Anthropic. (2026a). *Claude* (versión Opus 5.5) [Modelo de lenguaje de gran tamaño]. https://claude.ai
+
+Anthropic. (2026b). *Claude Code* [Herramienta de programación asistida por inteligencia artificial]. https://claude.com/claude-code
+
 ## Resumen de Avances y Brechas Resueltas
 
 El trabajo partió del frontend estático responsivo (`la-chilena-MGallardo`), donde las operaciones se simulaban en `localStorage`, y de la base de servicios del backend. Para completar la Evaluación 2 de punta a punta se realizaron los siguientes avances:

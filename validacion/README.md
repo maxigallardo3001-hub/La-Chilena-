@@ -5,7 +5,7 @@ Integración frontend–backend de *La Chilena* y su validación basada en evide
 | Etapa | Documento | Contenido |
 |---|---|---|
 | 1. Línea base y alcance | [`01-linea-base.md`](01-linea-base.md), [`inventario-flujos.csv`](inventario-flujos.csv) | Versión inicial, ficha del entorno, estado inicial (`RUN00`), dependencias reales y dobles, diagrama del recorrido, flujos con riesgo y prioridad. |
-| 2. Criterios y protocolo | [`02-protocolo.md`](02-protocolo.md) | Criterios `CA01`–`CA12`, fichas `P01`–`P12`, regresión `RG1`–`RG3` y control de cambios del protocolo. |
+| 2. Criterios y protocolo | [`02-protocolo.md`](02-protocolo.md) | Criterios `CA01`–`CA18`, fichas `P01`–`P18`, regresión `RG1`–`RG3` y control de cambios del protocolo (versiones 1.0 a 1.2). |
 | 3. Integración incremental | [`bitacora-integracion.csv`](bitacora-integracion.csv) | Incrementos con su commit, diferencia de contrato, cambio, prueba y estado. |
 | 4. Ejecución y evidencias | [`ejecuciones.csv`](ejecuciones.csv), [`evidencias.csv`](evidencias.csv), `../evidencias/eval3/` | Registro de cada ejecución (`RUNxx`) por prueba y viewport, e índice numerado de evidencias (`E001`…) con su ruta y vínculo. |
 | 5. Corrección | [`incidencias.csv`](incidencias.csv), `incidencias/` | Incidencias con evidencia de origen, causa, corrección, versión y re-ejecución. |
