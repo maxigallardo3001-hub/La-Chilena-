@@ -1,0 +1,238 @@
+[
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/auth/session",
+    "estado": 401,
+    "correlationId": "f315d02cb7454ad1ade2aeed3fd7c0b6",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": null
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/products",
+    "estado": 200,
+    "correlationId": "2425801373514f2e84dfeedbd7bdd990",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": null
+  },
+  {
+    "metodo": "POST",
+    "url": "https://localhost:8443/api/v1/clients/email-verifications",
+    "estado": 200,
+    "correlationId": "d465abfbdbf34eda80b254548e73935f",
+    "idempotencyKey": null,
+    "cuerpoEnviado": {
+      "email": "p10-ad3c4a8b@example.cl"
+    },
+    "respuesta": null
+  },
+  {
+    "metodo": "POST",
+    "url": "https://localhost:8443/api/v1/clients",
+    "estado": 201,
+    "correlationId": "80f3034e3e614644b17feeea2a530b1d",
+    "idempotencyKey": null,
+    "cuerpoEnviado": {
+      "run": "15.963.856-1",
+      "name": "Cliente Ajeno",
+      "address": "Av. Pajaritos 100",
+      "comuna": "Maipú",
+      "provincia": "Santiago",
+      "region": "Metropolitana",
+      "birthDate": "1990-01-01",
+      "sex": "M",
+      "email": "p10-ad3c4a8b@example.cl",
+      "phone": "+56987654321",
+      "password": "[oculto]",
+      "verificationId": "v-8997dae2b13142cc"
+    },
+    "respuesta": null
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/auth/session",
+    "estado": 401,
+    "correlationId": "65ad12d1ccd44f039e1e023ac7f0451f",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": null
+  },
+  {
+    "metodo": "POST",
+    "url": "https://localhost:8443/api/v1/auth/login",
+    "estado": 200,
+    "correlationId": "292c4928deba4ed7a6c5978b4f7e2b8d",
+    "idempotencyKey": null,
+    "cuerpoEnviado": {
+      "email": "p10-ad3c4a8b@example.cl",
+      "password": "[oculto]"
+    },
+    "respuesta": null
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/auth/session",
+    "estado": 200,
+    "correlationId": "5342979a87e449d4acec020e793e6f08",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": {
+      "user": {
+        "id": "c93e6fde-970c-4ebf-9b2f-1ba73febcb8a",
+        "name": "Cliente Ajeno",
+        "role": "cliente"
+      },
+      "mustChangePassword": "[oculto]",
+      "csrfToken": "[oculto]",
+      "expiresAt": "2026-11-22T00:45:06Z"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/products",
+    "estado": 200,
+    "correlationId": "5e2cf96a91f34d74ace53962ccf4028c",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": {
+      "items": [
+        {
+          "id": "p-0001",
+          "name": "Empanada de pino",
+          "category": "horno",
+          "price": 2500,
+          "finalPrice": 2500,
+          "promotion": null,
+          "description": "Carne molida, cebolla, huevo duro, aceituna y pasas. La clásica chilena.",
+          "available": true
+        },
+        {
+          "id": "p-0002",
+          "name": "Empanada de queso",
+          "category": "horno",
+          "price": 2200,
+          "finalPrice": 1870,
+          "promotion": {
+            "id": "pr-0002",
+            "name": "15% en empanadas de queso",
+            "discountPercent": 15
+          },
+          "description": "Queso gauda derretido, horneada hasta dorar.",
+          "available": true
+        },
+        {
+          "id": "p-0003",
+          "name": "Empanada napolitana",
+          "category": "horno",
+          "price": 2800,
+          "finalPrice": 2800,
+          "promotion": null,
+          "description": "Jamón, queso, tomate y orégano.",
+          "available": false
+        },
+        {
+          "id": "p-0004",
+          "name": "Empanada de carne",
+          "category": "frita",
+          "price": 3500,
+          "finalPrice": 3150,
+          "promotion": {
+            "id": "pr-0001",
+            "name": "10% en empanadas de carne",
+            "discountPercent": 10
+          },
+          "description": "Rellena con carne molida, cebolla y ajo, frita al momento.",
+          "available": true
+        },
+        {
+          "id": "p-0005",
+          "name": "Empanada de camarón",
+          "category": "frita",
+          "price": 3500,
+          "finalPrice": 3500,
+          "promotion": null,
+          "description": "Camarón, queso, cebolla y pimentón.",
+          "available": true
+        },
+        {
+          "id": "p-0006",
+          "name": "Empanada de mariscos",
+          "category": "frita",
+          "price": 3900,
+          "finalPrice": 3900,
+          "promotion": null,
+          "description": "Mezcla de mariscos salteados con salsa verde.",
+          "available": true
+        },
+        {
+          "id": "p-0007",
+          "name": "Mote con huesillo",
+          "category": "bebida",
+          "price": 1800,
+          "finalPrice": 1800,
+          "promotion": null,
+          "description": "Bebida tradicional bien helada.",
+          "available": true
+        },
+        {
+          "id": "p-0008",
+          "name": "Bebida 350ml",
+          "category": "bebida",
+          "price": 1200,
+          "finalPrice": 1200,
+          "promotion": null,
+          "description": "A elección: Coca-Cola, Sprite o Fanta.",
+          "available": true
+        }
+      ]
+    }
+  },
+  {
+    "metodo": "POST",
+    "url": "https://localhost:8443/api/v1/graphql",
+    "estado": 200,
+    "correlationId": "5d0476b625c94b56bb7e90b759ae4d31",
+    "idempotencyKey": null,
+    "cuerpoEnviado": {
+      "operationName": "Resumen",
+      "query": "query Resumen($id: ID!) { resumenPedido(orderId: $id) { pedido { id estado total } pago { estado } direccionEntrega } }",
+      "variables": {
+        "id": "ORD-2026-1122-0008"
+      }
+    },
+    "respuesta": {
+      "errors": [
+        {
+          "message": "No tienes acceso a este pedido",
+          "path": [
+            "resumenPedido"
+          ],
+          "extensions": {
+            "code": "FORBIDDEN",
+            "correlationId": "5d0476b625c94b56bb7e90b759ae4d31"
+          }
+        }
+      ],
+      "data": {
+        "resumenPedido": null
+      }
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/orders/ORD-2026-1122-0008",
+    "estado": 403,
+    "correlationId": "cc34789c44fb4c3f902851abd8df917a",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": {
+      "error": {
+        "code": "FORBIDDEN",
+        "message": "No tienes acceso a este pedido",
+        "correlationId": "cc34789c44fb4c3f902851abd8df917a"
+      }
+    }
+  }
+]

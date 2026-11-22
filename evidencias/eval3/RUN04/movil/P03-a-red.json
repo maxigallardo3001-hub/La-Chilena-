@@ -1,0 +1,32 @@
+[
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/auth/session",
+    "estado": 401,
+    "correlationId": "0d2ab39334964aeea3495ba411150359",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": {
+      "error": {
+        "code": "UNAUTHENTICATED",
+        "message": "Se requiere una sesión válida",
+        "correlationId": "0d2ab39334964aeea3495ba411150359"
+      }
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/products",
+    "estado": 502,
+    "correlationId": "14ba48467ed8498a925867388aef7a1d",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": {
+      "error": {
+        "code": "BAD_GATEWAY",
+        "message": "El servicio no está disponible",
+        "correlationId": "14ba48467ed8498a925867388aef7a1d"
+      }
+    }
+  }
+]

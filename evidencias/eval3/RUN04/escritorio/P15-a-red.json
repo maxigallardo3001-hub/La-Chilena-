@@ -1,0 +1,158 @@
+[
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/auth/session",
+    "estado": 401,
+    "correlationId": "51f43dc9c2c3460c98aeaffdf5d9b5bd",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": null
+  },
+  {
+    "metodo": "POST",
+    "url": "https://localhost:8443/api/v1/auth/login",
+    "estado": 200,
+    "correlationId": "cd4623d0a0114b89b00b983b44a57e9f",
+    "idempotencyKey": null,
+    "cuerpoEnviado": {
+      "email": "dueno@lachilena.cl",
+      "password": "[oculto]"
+    },
+    "respuesta": null
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/auth/session",
+    "estado": 200,
+    "correlationId": "ab6c93a3d8c042d0ba245fc1028dfc90",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": null
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/reports/sales?from=2026-08-24&to=2026-11-22&size=50",
+    "estado": 200,
+    "correlationId": "e075789b83ff42048540248db0f3c794",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": null
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/auth/session",
+    "estado": 200,
+    "correlationId": "fcbcd29de4bd44ab8b5a3caa43f91e4c",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": {
+      "user": {
+        "id": "u-demo-dueno",
+        "name": "Fernanda Ibáñez",
+        "role": "dueno"
+      },
+      "mustChangePassword": "[oculto]",
+      "csrfToken": "[oculto]",
+      "expiresAt": "2026-11-22T00:43:17Z"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/reports/sales?from=2026-08-24&to=2026-11-22&size=50",
+    "estado": 200,
+    "correlationId": "978b3eaba0d249bc96d339b144e5b8ed",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": {
+      "period": {
+        "from": "2026-08-24",
+        "to": "2026-11-22"
+      },
+      "kpis": {
+        "orders": 1,
+        "revenue": 8150,
+        "averageTicket": 8150,
+        "cancelled": 1
+      },
+      "byProduct": [
+        {
+          "productId": "p-0001",
+          "name": "Empanada de pino",
+          "units": 2,
+          "revenue": 5000
+        },
+        {
+          "productId": "p-0004",
+          "name": "Empanada de carne",
+          "units": 1,
+          "revenue": 3150
+        }
+      ],
+      "orders": [
+        {
+          "id": "ORD-2026-1122-0004",
+          "createdAt": "2026-11-22T00:28:01.751Z",
+          "clientName": "Constanza Rivas",
+          "status": "anulado",
+          "total": 3900
+        },
+        {
+          "id": "ORD-2026-1122-0003",
+          "createdAt": "2026-11-22T00:27:48.061Z",
+          "clientName": "Constanza Rivas",
+          "status": "pendiente_pago",
+          "total": 1200
+        },
+        {
+          "id": "ORD-2026-1122-0002",
+          "createdAt": "2026-11-22T00:27:44.207Z",
+          "clientName": "Constanza Rivas",
+          "status": "pendiente_pago",
+          "total": 1800
+        },
+        {
+          "id": "ORD-2026-1122-0001",
+          "createdAt": "2026-11-22T00:27:35.924Z",
+          "clientName": "Constanza Rivas",
+          "status": "pagado",
+          "total": 8150
+        },
+        {
+          "id": "ORD-2026-0831",
+          "createdAt": "2026-08-31T20:47:00.000Z",
+          "clientName": "Constanza Rivas",
+          "status": "pendiente_pago",
+          "total": 6800
+        }
+      ],
+      "page": 1,
+      "size": 50,
+      "total": 5
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/reports/sales?from=2026-11-21&to=2026-11-21&size=50",
+    "estado": 200,
+    "correlationId": "660cef361f3e4bd5bb1e8eadb3dd3568",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": {
+      "period": {
+        "from": "2026-11-21",
+        "to": "2026-11-21"
+      },
+      "kpis": {
+        "orders": 0,
+        "revenue": 0,
+        "averageTicket": 0,
+        "cancelled": 0
+      },
+      "byProduct": [],
+      "orders": [],
+      "page": 1,
+      "size": 50,
+      "total": 0
+    }
+  }
+]

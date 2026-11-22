@@ -1,0 +1,206 @@
+[
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/auth/session",
+    "estado": 401,
+    "correlationId": "e5bbbc1881dc45ecb8edfa50bfee0560",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": null
+  },
+  {
+    "metodo": "POST",
+    "url": "https://localhost:8443/api/v1/auth/login",
+    "estado": 200,
+    "correlationId": "83ab78c02228426d9eb33baf297dbebe",
+    "idempotencyKey": null,
+    "cuerpoEnviado": {
+      "email": "dueno@lachilena.cl",
+      "password": "[oculto]"
+    },
+    "respuesta": null
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/auth/session",
+    "estado": 200,
+    "correlationId": "3381f47883c646dd9369eabeb734ae28",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": null
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/reports/sales?from=2026-08-24&to=2026-11-22&size=50",
+    "estado": 200,
+    "correlationId": "e68c9d6441b14100a7948f4c935623b5",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": null
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/auth/session",
+    "estado": 200,
+    "correlationId": "9674cc23c7b8486dad7951acbf6bd23d",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": {
+      "user": {
+        "id": "u-demo-dueno",
+        "name": "Fernanda Ibáñez",
+        "role": "dueno"
+      },
+      "mustChangePassword": "[oculto]",
+      "csrfToken": "[oculto]",
+      "expiresAt": "2026-11-22T00:45:27Z"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/reports/sales?from=2026-08-24&to=2026-11-22&size=50",
+    "estado": 200,
+    "correlationId": "72b01a5112ad4e9d8f31244898d1a3ff",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": {
+      "period": {
+        "from": "2026-08-24",
+        "to": "2026-11-22"
+      },
+      "kpis": {
+        "orders": 3,
+        "revenue": 19800,
+        "averageTicket": 6600,
+        "cancelled": 2
+      },
+      "byProduct": [
+        {
+          "productId": "p-0001",
+          "name": "Empanada de pino",
+          "units": 4,
+          "revenue": 10000
+        },
+        {
+          "productId": "p-0004",
+          "name": "Empanada de carne",
+          "units": 2,
+          "revenue": 6300
+        },
+        {
+          "productId": "p-0005",
+          "name": "Empanada de camarón",
+          "units": 1,
+          "revenue": 3500
+        }
+      ],
+      "orders": [
+        {
+          "id": "ORD-2026-1122-0011",
+          "createdAt": "2026-11-22T00:30:11.812Z",
+          "clientName": "Constanza Rivas",
+          "status": "anulado",
+          "total": 3900
+        },
+        {
+          "id": "ORD-2026-1122-0010",
+          "createdAt": "2026-11-22T00:29:56.989Z",
+          "clientName": "Constanza Rivas",
+          "status": "pendiente_pago",
+          "total": 1200
+        },
+        {
+          "id": "ORD-2026-1122-0009",
+          "createdAt": "2026-11-22T00:29:53.099Z",
+          "clientName": "Constanza Rivas",
+          "status": "pendiente_pago",
+          "total": 1800
+        },
+        {
+          "id": "ORD-2026-1122-0008",
+          "createdAt": "2026-11-22T00:29:44.699Z",
+          "clientName": "Constanza Rivas",
+          "status": "pagado",
+          "total": 8150
+        },
+        {
+          "id": "ORD-2026-1122-0007",
+          "createdAt": "2026-11-22T00:29:34.828Z",
+          "clientName": "Constanza Rivas",
+          "status": "pendiente_pago",
+          "total": 1870
+        },
+        {
+          "id": "ORD-2026-1122-0005",
+          "createdAt": "2026-11-22T00:28:25.868Z",
+          "clientName": "Constanza Rivas",
+          "status": "entregado",
+          "total": 3500
+        },
+        {
+          "id": "ORD-2026-1122-0004",
+          "createdAt": "2026-11-22T00:28:01.751Z",
+          "clientName": "Constanza Rivas",
+          "status": "anulado",
+          "total": 3900
+        },
+        {
+          "id": "ORD-2026-1122-0003",
+          "createdAt": "2026-11-22T00:27:48.061Z",
+          "clientName": "Constanza Rivas",
+          "status": "pendiente_pago",
+          "total": 1200
+        },
+        {
+          "id": "ORD-2026-1122-0002",
+          "createdAt": "2026-11-22T00:27:44.207Z",
+          "clientName": "Constanza Rivas",
+          "status": "pendiente_pago",
+          "total": 1800
+        },
+        {
+          "id": "ORD-2026-1122-0001",
+          "createdAt": "2026-11-22T00:27:35.924Z",
+          "clientName": "Constanza Rivas",
+          "status": "pagado",
+          "total": 8150
+        },
+        {
+          "id": "ORD-2026-0831",
+          "createdAt": "2026-08-31T20:47:00.000Z",
+          "clientName": "Constanza Rivas",
+          "status": "pendiente_pago",
+          "total": 6800
+        }
+      ],
+      "page": 1,
+      "size": 50,
+      "total": 11
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/reports/sales?from=2026-11-21&to=2026-11-21&size=50",
+    "estado": 200,
+    "correlationId": "c61cb15ad4a340ba85958ddbc035e7ec",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": {
+      "period": {
+        "from": "2026-11-21",
+        "to": "2026-11-21"
+      },
+      "kpis": {
+        "orders": 0,
+        "revenue": 0,
+        "averageTicket": 0,
+        "cancelled": 0
+      },
+      "byProduct": [],
+      "orders": [],
+      "page": 1,
+      "size": 50,
+      "total": 0
+    }
+  }
+]

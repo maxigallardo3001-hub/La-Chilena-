@@ -1,0 +1,241 @@
+[
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/auth/session",
+    "estado": 401,
+    "correlationId": "ce87af581430411da120d12d2121f0bb",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": null
+  },
+  {
+    "metodo": "POST",
+    "url": "https://localhost:8443/api/v1/auth/login",
+    "estado": 200,
+    "correlationId": "18803ea11ef44fbb9fdc1a2042f934be",
+    "idempotencyKey": null,
+    "cuerpoEnviado": {
+      "email": "admin@lachilena.cl",
+      "password": "[oculto]"
+    },
+    "respuesta": null
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/auth/session",
+    "estado": 200,
+    "correlationId": "88cef06d8eb44a9d9f70d57fa67440ed",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": null
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/admin/products",
+    "estado": 200,
+    "correlationId": "fa1dde20d98345f7ac57f343aa87f0d2",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": null
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/admin/promotions",
+    "estado": 200,
+    "correlationId": "953b4915ced04e74a7dc7c3301a95390",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": null
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/auth/session",
+    "estado": 200,
+    "correlationId": "40c97c8572c94f289c1cf9cb30dc6db5",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": {
+      "user": {
+        "id": "u-demo-admin",
+        "name": "Paula Reyes",
+        "role": "administrador"
+      },
+      "mustChangePassword": "[oculto]",
+      "csrfToken": "[oculto]",
+      "expiresAt": "2026-11-22T00:45:21Z"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/clients",
+    "estado": 200,
+    "correlationId": "7625b3bf82b646458ca21cea159e2468",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": {
+      "items": [
+        {
+          "id": "aba16ed4-e56e-42e2-bc75-6ac65c6d838e",
+          "run": "10.813.698-7",
+          "name": "Cliente Ajeno",
+          "email": "p10-dafa87cb@example.cl",
+          "comuna": "Maipú",
+          "phone": "+56987654321"
+        },
+        {
+          "id": "c93e6fde-970c-4ebf-9b2f-1ba73febcb8a",
+          "run": "15.963.856-1",
+          "name": "Cliente Ajeno",
+          "email": "p10-ad3c4a8b@example.cl",
+          "comuna": "Maipú",
+          "phone": "+56987654321"
+        },
+        {
+          "id": "4270301c-86a1-40b1-b8ae-28c04e406276",
+          "run": "22.763.041-8",
+          "name": "Cliente Asistido",
+          "email": "p14-4dcaf85a@example.cl",
+          "comuna": "Maipú",
+          "phone": "+56964969000"
+        },
+        {
+          "id": "9a62da29-451c-4241-bd02-d2e60f26366f",
+          "run": "18.681.438-K",
+          "name": "Cliente Registro",
+          "email": "p14-bc08e41b@example.cl",
+          "comuna": "Maipú",
+          "phone": "+56984746399"
+        },
+        {
+          "id": "f6dc4e5a-43b9-421f-a596-a961f319e8bb",
+          "run": "22.910.149-8",
+          "name": "Cliente Registro",
+          "email": "p14-35768345@example.cl",
+          "comuna": "Maipú",
+          "phone": "+56959056119"
+        },
+        {
+          "id": "c-demo-01",
+          "run": "18.765.432-7",
+          "name": "Constanza Rivas",
+          "email": "constanza@gmail.com",
+          "comuna": "Maipú",
+          "phone": "+56912345678"
+        }
+      ],
+      "page": 1,
+      "size": 20,
+      "total": 6
+    }
+  },
+  {
+    "metodo": "POST",
+    "url": "https://localhost:8443/api/v1/clients/email-verifications",
+    "estado": 200,
+    "correlationId": "4083b2c2441e42abad99c74f56c007aa",
+    "idempotencyKey": null,
+    "cuerpoEnviado": {
+      "email": "p14-31fa4242@example.cl"
+    },
+    "respuesta": {
+      "verificationId": "v-bc111356f3b14460",
+      "valid": true
+    }
+  },
+  {
+    "metodo": "POST",
+    "url": "https://localhost:8443/api/v1/clients",
+    "estado": 201,
+    "correlationId": "5955958349924b0387fc42ddb96edc84",
+    "idempotencyKey": null,
+    "cuerpoEnviado": {
+      "run": "23.000.169-3",
+      "name": "Cliente Asistido",
+      "address": "Av. 5 de Abril 300",
+      "comuna": "Maipú",
+      "provincia": "Santiago",
+      "region": "Metropolitana",
+      "birthDate": "1995-05-15",
+      "sex": "M",
+      "email": "p14-31fa4242@example.cl",
+      "phone": "+56921456530",
+      "verificationId": "v-bc111356f3b14460"
+    },
+    "respuesta": {
+      "id": "9b63f9ab-a83b-4bbb-b9b5-fd23a979525d",
+      "name": "Cliente Asistido",
+      "email": "p14-31fa4242@example.cl"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/clients",
+    "estado": 200,
+    "correlationId": "3b624d1aef994836b061f6b4c801c675",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": {
+      "items": [
+        {
+          "id": "aba16ed4-e56e-42e2-bc75-6ac65c6d838e",
+          "run": "10.813.698-7",
+          "name": "Cliente Ajeno",
+          "email": "p10-dafa87cb@example.cl",
+          "comuna": "Maipú",
+          "phone": "+56987654321"
+        },
+        {
+          "id": "c93e6fde-970c-4ebf-9b2f-1ba73febcb8a",
+          "run": "15.963.856-1",
+          "name": "Cliente Ajeno",
+          "email": "p10-ad3c4a8b@example.cl",
+          "comuna": "Maipú",
+          "phone": "+56987654321"
+        },
+        {
+          "id": "4270301c-86a1-40b1-b8ae-28c04e406276",
+          "run": "22.763.041-8",
+          "name": "Cliente Asistido",
+          "email": "p14-4dcaf85a@example.cl",
+          "comuna": "Maipú",
+          "phone": "+56964969000"
+        },
+        {
+          "id": "9b63f9ab-a83b-4bbb-b9b5-fd23a979525d",
+          "run": "23.000.169-3",
+          "name": "Cliente Asistido",
+          "email": "p14-31fa4242@example.cl",
+          "comuna": "Maipú",
+          "phone": "+56921456530"
+        },
+        {
+          "id": "9a62da29-451c-4241-bd02-d2e60f26366f",
+          "run": "18.681.438-K",
+          "name": "Cliente Registro",
+          "email": "p14-bc08e41b@example.cl",
+          "comuna": "Maipú",
+          "phone": "+56984746399"
+        },
+        {
+          "id": "f6dc4e5a-43b9-421f-a596-a961f319e8bb",
+          "run": "22.910.149-8",
+          "name": "Cliente Registro",
+          "email": "p14-35768345@example.cl",
+          "comuna": "Maipú",
+          "phone": "+56959056119"
+        },
+        {
+          "id": "c-demo-01",
+          "run": "18.765.432-7",
+          "name": "Constanza Rivas",
+          "email": "constanza@gmail.com",
+          "comuna": "Maipú",
+          "phone": "+56912345678"
+        }
+      ],
+      "page": 1,
+      "size": 20,
+      "total": 7
+    }
+  }
+]

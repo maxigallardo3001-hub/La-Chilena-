@@ -1,0 +1,184 @@
+[
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/auth/session",
+    "estado": 401,
+    "correlationId": "cf72c00972d441079f03257c7496ff87",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": null
+  },
+  {
+    "metodo": "POST",
+    "url": "https://localhost:8443/api/v1/auth/login",
+    "estado": 200,
+    "correlationId": "63fb8beb5a554ba19a9fca6236db09ae",
+    "idempotencyKey": null,
+    "cuerpoEnviado": {
+      "email": "admin@lachilena.cl",
+      "password": "[oculto]"
+    },
+    "respuesta": null
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/auth/session",
+    "estado": 200,
+    "correlationId": "9646589bdd7e4f1c99d473448bb990f8",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": null
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/admin/products",
+    "estado": 200,
+    "correlationId": "e724f9a29e3449c98243e24122a2643f",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": null
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/admin/promotions",
+    "estado": 200,
+    "correlationId": "c24cf94f77fe4975b1db4532aefbaec5",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": null
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/auth/session",
+    "estado": 200,
+    "correlationId": "57e1ba1d6bee4b53846ff9ca0cf2ba75",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": {
+      "user": {
+        "id": "u-demo-admin",
+        "name": "Paula Reyes",
+        "role": "administrador"
+      },
+      "mustChangePassword": "[oculto]",
+      "csrfToken": "[oculto]",
+      "expiresAt": "2026-11-22T00:43:34Z"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/users",
+    "estado": 200,
+    "correlationId": "795c664d6bac4064896ba14b0c87e4d4",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": [
+      {
+        "id": "bef7ddb4-8348-400d-ac18-cdec60a73323",
+        "name": "Administrador",
+        "email": "admin@lachilena.local",
+        "role": "administrador",
+        "active": true
+      },
+      {
+        "id": "u-demo-dueno",
+        "name": "Fernanda Ibáñez",
+        "email": "dueno@lachilena.cl",
+        "role": "dueno",
+        "active": true
+      },
+      {
+        "id": "u-demo-despacho",
+        "name": "Marcelo Soto",
+        "email": "despacho@lachilena.cl",
+        "role": "despacho",
+        "active": true
+      },
+      {
+        "id": "u-demo-admin",
+        "name": "Paula Reyes",
+        "email": "admin@lachilena.cl",
+        "role": "administrador",
+        "active": true
+      },
+      {
+        "id": "u-demo-cajero",
+        "name": "Ítalo Muñoz",
+        "email": "cajero@lachilena.cl",
+        "role": "cajero",
+        "active": true
+      }
+    ]
+  },
+  {
+    "metodo": "POST",
+    "url": "https://localhost:8443/api/v1/users",
+    "estado": 201,
+    "correlationId": "824253e7c46b4897a392912ddf9e6d17",
+    "idempotencyKey": null,
+    "cuerpoEnviado": {
+      "name": "Cajero de Prueba",
+      "email": "p18-672a7579@example.cl",
+      "role": "cajero"
+    },
+    "respuesta": {
+      "id": "7b006f1f-6215-416b-b64a-08233af80b7f",
+      "name": "Cajero de Prueba",
+      "email": "p18-672a7579@example.cl",
+      "role": "cajero",
+      "active": true
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/users",
+    "estado": 200,
+    "correlationId": "795440ec567d4f999edae381bf8e3236",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": [
+      {
+        "id": "bef7ddb4-8348-400d-ac18-cdec60a73323",
+        "name": "Administrador",
+        "email": "admin@lachilena.local",
+        "role": "administrador",
+        "active": true
+      },
+      {
+        "id": "7b006f1f-6215-416b-b64a-08233af80b7f",
+        "name": "Cajero de Prueba",
+        "email": "p18-672a7579@example.cl",
+        "role": "cajero",
+        "active": true
+      },
+      {
+        "id": "u-demo-dueno",
+        "name": "Fernanda Ibáñez",
+        "email": "dueno@lachilena.cl",
+        "role": "dueno",
+        "active": true
+      },
+      {
+        "id": "u-demo-despacho",
+        "name": "Marcelo Soto",
+        "email": "despacho@lachilena.cl",
+        "role": "despacho",
+        "active": true
+      },
+      {
+        "id": "u-demo-admin",
+        "name": "Paula Reyes",
+        "email": "admin@lachilena.cl",
+        "role": "administrador",
+        "active": true
+      },
+      {
+        "id": "u-demo-cajero",
+        "name": "Ítalo Muñoz",
+        "email": "cajero@lachilena.cl",
+        "role": "cajero",
+        "active": true
+      }
+    ]
+  }
+]

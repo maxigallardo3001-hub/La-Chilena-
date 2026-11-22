@@ -1,0 +1,222 @@
+[
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/auth/session",
+    "estado": 401,
+    "correlationId": "778a3dd8b05e43a18f5d64094e49dd0b",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": null
+  },
+  {
+    "metodo": "POST",
+    "url": "https://localhost:8443/api/v1/auth/login",
+    "estado": 200,
+    "correlationId": "20e161fdb5bc417c863463d8c94a7414",
+    "idempotencyKey": null,
+    "cuerpoEnviado": {
+      "email": "cajero@lachilena.cl",
+      "password": "[oculto]"
+    },
+    "respuesta": null
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/auth/session",
+    "estado": 200,
+    "correlationId": "227908f097d84e498971d8a2be6fc070",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": null
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/orders?status=pendiente_pago&page=1&size=20",
+    "estado": 200,
+    "correlationId": "fad14a93212c4bfcb1ad28845b991645",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": null
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/auth/session",
+    "estado": 200,
+    "correlationId": "8ca04e0ca1df4733a4f4b0573d157364",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": {
+      "user": {
+        "id": "u-demo-cajero",
+        "name": "Ítalo Muñoz",
+        "role": "cajero"
+      },
+      "mustChangePassword": "[oculto]",
+      "csrfToken": "[oculto]",
+      "expiresAt": "2026-11-22T00:42:38Z"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/orders?status=pendiente_pago&page=1&size=20",
+    "estado": 200,
+    "correlationId": "89bf1b96e2ee4293aa5f0e5d00955ca2",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": {
+      "items": [
+        {
+          "id": "ORD-2026-0831",
+          "createdAt": "2026-08-31T20:47:00.000Z",
+          "status": "pendiente_pago",
+          "total": 6800,
+          "paymentMethod": "deposito",
+          "clientName": "Constanza Rivas",
+          "items": [
+            {
+              "name": "Empanada de pino",
+              "quantity": 2
+            },
+            {
+              "name": "Mote con huesillo",
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "id": "ORD-2026-1122-0001",
+          "createdAt": "2026-11-22T00:27:35.924Z",
+          "status": "pendiente_pago",
+          "total": 8150,
+          "paymentMethod": "deposito",
+          "clientName": "Constanza Rivas",
+          "items": [
+            {
+              "name": "Empanada de pino",
+              "quantity": 2
+            },
+            {
+              "name": "Empanada de carne",
+              "quantity": 1
+            }
+          ]
+        }
+      ],
+      "page": 1,
+      "size": 20,
+      "total": 2
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/orders/ORD-2026-1122-0001",
+    "estado": 200,
+    "correlationId": "721a4c14515c4583b155e0653ff833d6",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": {
+      "id": "ORD-2026-1122-0001",
+      "status": "pendiente_pago",
+      "items": [
+        {
+          "productId": "p-0001",
+          "name": "Empanada de pino",
+          "unitPrice": 2500,
+          "quantity": 2
+        },
+        {
+          "productId": "p-0004",
+          "name": "Empanada de carne",
+          "unitPrice": 3150,
+          "quantity": 1
+        }
+      ],
+      "total": 8150,
+      "paymentMethod": "deposito",
+      "createdAt": "2026-11-22T00:27:35.924Z",
+      "history": [
+        {
+          "status": "pendiente_pago",
+          "at": "2026-11-22T00:27:35.924Z"
+        }
+      ]
+    }
+  },
+  {
+    "metodo": "POST",
+    "url": "https://localhost:8443/api/v1/payments/ORD-2026-1122-0001/confirmation",
+    "estado": 200,
+    "correlationId": "41f454368d3f4766ac57b21cad292588",
+    "idempotencyKey": null,
+    "cuerpoEnviado": {
+      "reference": "DEP-C10B2987"
+    },
+    "respuesta": {
+      "orderId": "ORD-2026-1122-0001",
+      "status": "pagado",
+      "paidAt": "2026-11-22T00:27:39.625Z",
+      "receiptId": "BOL-000002"
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/orders?status=pendiente_pago&page=1&size=20",
+    "estado": 200,
+    "correlationId": "9aba126a0d034aaab32c8764f3352e88",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": {
+      "items": [
+        {
+          "id": "ORD-2026-0831",
+          "createdAt": "2026-08-31T20:47:00.000Z",
+          "status": "pendiente_pago",
+          "total": 6800,
+          "paymentMethod": "deposito",
+          "clientName": "Constanza Rivas",
+          "items": [
+            {
+              "name": "Empanada de pino",
+              "quantity": 2
+            },
+            {
+              "name": "Mote con huesillo",
+              "quantity": 1
+            }
+          ]
+        }
+      ],
+      "page": 1,
+      "size": 20,
+      "total": 1
+    }
+  },
+  {
+    "metodo": "GET",
+    "url": "https://localhost:8443/api/v1/orders/ORD-2026-1122-0001/receipt",
+    "estado": 200,
+    "correlationId": "0009c1db88574ea293b65d7c02b5a903",
+    "idempotencyKey": null,
+    "cuerpoEnviado": null,
+    "respuesta": {
+      "receiptId": "BOL-000002",
+      "orderId": "ORD-2026-1122-0001",
+      "issuedAt": "2026-11-22T00:27:39.641Z",
+      "items": [
+        {
+          "name": "Empanada de pino",
+          "quantity": 2,
+          "unitPrice": 2500
+        },
+        {
+          "name": "Empanada de carne",
+          "quantity": 1,
+          "unitPrice": 3150
+        }
+      ],
+      "net": 6849,
+      "iva": 1301,
+      "total": 8150
+    }
+  }
+]

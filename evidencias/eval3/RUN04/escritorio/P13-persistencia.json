@@ -1,0 +1,5 @@
+{
+  "pedido": "{\"_id\":\"ORD-2026-1122-0004\",\"status\":\"anulado\",\"paymentMethod\":\"deposito\",\"total\":3900,\"idempotencyKey\":\"0c9a3171c40043aa90b1216d546735f3\",\"createdAt\":{\"$date\":\"2026-11-22T00:28:01.751Z\"},\"history\":[{\"status\":\"pendiente_pago\"},{\"status\":\"anulado\"}],\"cancelReason\":\"Error en el pedido\"}",
+  "cobro": "{\"orderId\":\"ORD-2026-1122-0004\",\"method\":\"deposito\",\"amount\":3900,\"status\":\"anulado\"}",
+  "boleta": "null"
+}

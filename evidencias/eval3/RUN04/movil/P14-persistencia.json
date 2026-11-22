@@ -1,0 +1,5 @@
+{
+  "clients.clients {\"email\": \"p14-35768345@example.cl\"}": "[{\"_id\":\"f6dc4e5a-43b9-421f-a596-a961f319e8bb\",\"name\":\"Cliente Registro\",\"comuna\":\"Maipú\",\"createdAt\":{\"$date\":\"2026-11-22T00:30:17.708Z\"}}]",
+  "clients.clients {\"email\": \"p14-b91e1df2@example.cl\"}": "[]",
+  "clients.clients {\"email\": \"p14-31fa4242@example.cl\"}": "[{\"_id\":\"9b63f9ab-a83b-4bbb-b9b5-fd23a979525d\",\"name\":\"Cliente Asistido\",\"comuna\":\"Maipú\",\"createdAt\":{\"$date\":\"2026-11-22T00:30:22.990Z\"}}]"
+}
