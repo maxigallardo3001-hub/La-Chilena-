@@ -4,6 +4,7 @@ import os
 import re
 from contextlib import asynccontextmanager
 from datetime import date, datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 from types import SimpleNamespace
 from typing import Annotated, Literal, Optional
 
@@ -32,6 +33,7 @@ DISPATCH_VIEW = ("pagado", "en_preparacion", "despachado")
 TRANSITIONS = {"pagado": "en_preparacion", "en_preparacion": "despachado", "despachado": "entregado"}
 IDEMPOTENCY_RE = re.compile(r"^[A-Za-z0-9_-]{8,64}$")
 MAX_REPORT_DAYS = 366
+BUSINESS_TZ = ZoneInfo(os.getenv("BUSINESS_TZ", "America/Santiago"))
 
 Status = Literal["pendiente_pago", "pagado", "en_preparacion", "despachado", "entregado", "anulado"]
 Identifier = Annotated[str, StringConstraints(min_length=1, max_length=64)]
@@ -221,8 +223,12 @@ reporter = guard.user("administrador", "dueno", callers=("api-gateway",))
 from_payments = guard.caller("payments")
 
 
+def business_day_start(day: date) -> datetime:
+    return datetime(day.year, day.month, day.day, tzinfo=BUSINESS_TZ).astimezone(timezone.utc)
+
+
 async def new_order_id() -> str:
-    stamp = datetime.now(timezone.utc).strftime("%Y-%m%d")
+    stamp = datetime.now(BUSINESS_TZ).strftime("%Y-%m%d")
     for _ in range(20):
         counter = await state.db.counters.find_one_and_update(
             {"_id": f"order-{stamp}"}, {"$inc": {"seq": 1}}, upsert=True, return_document=ReturnDocument.AFTER)
@@ -411,8 +417,7 @@ async def sales_report(date_from: IsoDate = Query(alias="from"), date_to: IsoDat
         raise ApiError(400, "INVALID_RANGE", "Las fechas no son válidas")
     if last < first or (last - first).days + 1 > MAX_REPORT_DAYS:
         raise ApiError(400, "INVALID_RANGE", f"El rango debe ser válido y de máximo {MAX_REPORT_DAYS} días")
-    window = {"createdAt": {"$gte": datetime(first.year, first.month, first.day),
-                            "$lt": datetime(last.year, last.month, last.day) + timedelta(days=1)}}
+    window = {"createdAt": {"$gte": business_day_start(first), "$lt": business_day_start(last + timedelta(days=1))}}
     sold = {**window, "status": {"$in": list(REVENUE_STATUSES)}}
     totals = await state.db.orders.aggregate([
         {"$match": sold}, {"$group": {"_id": None, "orders": {"$sum": 1}, "revenue": {"$sum": "$total"}}}]).to_list(1)
