@@ -1,0 +1,84 @@
+﻿# Evidencia RUN07 - INC9: perfiles por verbo HTTP contra el API Gateway (tests/perfiles.py)
+# Inicio: 2026-12-08 23:46:45 -03:00 (Pacific SA Standard Time)
+# Fin:    2026-12-08 23:46:53 -03:00 (Pacific SA Standard Time)
+# Commit: ada20f0 (v3.2)
+# Entorno: Microsoft Windows 11 Home Single Language 10.0.26300, Windows PowerShell 5.1.26100.9818, Docker Desktop 4.100.1 (247138), Docker Engine 29.9.3
+# Comando: docker compose run --rm tests python perfiles.py (después de rotar-secreto.ps1)
+# Código de salida: 0
+
+ Container la-chilena-mailcheck-sim-1 Running 
+ Container la-chilena-notifications-1 Running 
+ Container la-chilena-payments-1 Running 
+ Container la-chilena-orders-1 Running 
+ Container la-chilena-inventory-1 Running 
+ Container la-chilena-vault-1 Running 
+ Container la-chilena-servipag-sim-1 Running 
+ Container la-chilena-gateway-1 Running 
+ Container la-chilena-auth-1 Running 
+ Container la-chilena-graphql-1 Running 
+ Container la-chilena-clients-1 Running 
+ Container la-chilena-mongo-1 Running 
+ Container la-chilena-mailpit-1 Running 
+ Container la-chilena-vault-init-1 Recreate 
+ Container la-chilena-vault-init-1 Recreated 
+ Container la-chilena-certs-1 Starting 
+ Container la-chilena-mongo-1 Waiting 
+ Container la-chilena-mongo-1 Healthy 
+ Container la-chilena-certs-1 Started 
+ Container la-chilena-certs-1 Waiting 
+ Container la-chilena-certs-1 Exited 
+ Container la-chilena-vault-1 Waiting 
+ Container la-chilena-vault-1 Healthy 
+ Container la-chilena-vault-init-1 Starting 
+ Container la-chilena-vault-init-1 Started 
+ Container la-chilena-vault-init-1 Waiting 
+ Container la-chilena-vault-init-1 Exited 
+ Container la-chilena-mailcheck-sim-1 Waiting 
+ Container la-chilena-auth-1 Waiting 
+ Container la-chilena-auth-1 Healthy 
+ Container la-chilena-mailcheck-sim-1 Healthy 
+ Container la-chilena-graphql-1 Waiting 
+ Container la-chilena-payments-1 Waiting 
+ Container la-chilena-clients-1 Waiting 
+ Container la-chilena-notifications-1 Waiting 
+ Container la-chilena-gateway-1 Waiting 
+ Container la-chilena-servipag-sim-1 Waiting 
+ Container la-chilena-mailcheck-sim-1 Waiting 
+ Container la-chilena-orders-1 Waiting 
+ Container la-chilena-auth-1 Waiting 
+ Container la-chilena-inventory-1 Waiting 
+ Container la-chilena-servipag-sim-1 Healthy 
+ Container la-chilena-gateway-1 Healthy 
+ Container la-chilena-graphql-1 Healthy 
+ Container la-chilena-payments-1 Healthy 
+ Container la-chilena-inventory-1 Healthy 
+ Container la-chilena-orders-1 Healthy 
+ Container la-chilena-clients-1 Healthy 
+ Container la-chilena-mailcheck-sim-1 Healthy 
+ Container la-chilena-notifications-1 Healthy 
+ Container la-chilena-auth-1 Healthy 
+ Container la-chilena-tests-run-491dd371721a Creating 
+ Container la-chilena-tests-run-491dd371721a Created 
+      Perfil         Verbo   Ruta                               Esperado  Obtenido
+PASS  visitante      GET     /products                               200       200
+PASS  visitante      GET     /orders/mine                            401       401
+PASS  cliente        GET     /orders/{propio}                        200       200
+PASS  otro cliente   GET     /orders/{ajeno}                         403       403
+PASS  otro cliente   GET     /orders/{ajeno}/receipt                 403       403
+PASS  cliente        POST    /payments/{id}/confirmation             403       403
+PASS  cajero         GET     /orders (por pagar)                     200       200
+PASS  cajero         POST    /orders (crear pedido)                  403       403
+PASS  cajero         DELETE  /admin/products/p-0001                  403       403
+PASS  despacho       POST    /payments/{id}/confirmation             403       403
+PASS  cliente        GET     /admin/products                         403       403
+PASS  cliente        POST    /admin/products                         403       403
+PASS  dueno          GET     /admin/products                         200       200
+PASS  dueno          GET     /reports/sales                          200       200
+PASS  cajero         GET     /reports/sales                          403       403
+PASS  administrador  GET     /users                                  200       200
+PASS  dueno          GET     /users                                  403       403
+PASS  cliente        GET     /admin/products + rol falso             403       403
+PASS  cliente        POST    /orders sin token CSRF                  403       403
+PASS  visitante      PATCH   /products (verbo no definido)           405       405
+
+Todos los perfiles respondieron como se esperaba
