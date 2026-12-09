@@ -2200,6 +2200,33 @@ Ejecuta una vez cada servicio (`S01`–`S33` y `GQL`) y guarda las solicitudes y
 docker compose run --rm tests python contracts.py
 ```
 
+#### Perfiles por verbo HTTP (`tests/perfiles.py`)
+Ejecuta 20 casos de perfil × verbo HTTP contra el API Gateway, igual que el navegador, con visitante, cliente, cajero, despacho, dueño, administrador y un cliente nuevo creado durante la prueba. Demuestra que cada rol solo usa los verbos y rutas que le da la matriz del Módulo 4:
+- El visitante ve el catálogo (`200`), pero recibe `401` en `/orders/mine`.
+- Un cliente no puede ver el pedido ni la boleta de otro cliente (`403`).
+- Cliente, cajero y despacho reciben `403` en las rutas de otros roles: administración de productos, confirmación de pagos, reportes y usuarios.
+- Un header `X-Authenticated-Roles` falsificado no entrega permisos (`403`).
+- Un `POST` sin token CSRF da `403` y un verbo no definido en la ruta da `405`.
+
+Termina con código 1 si algún caso no coincide. Como la imagen `tests` copia la carpeta `tests/` al construirse, hay que reconstruirla antes de la primera ejecución:
+```bash
+docker compose --profile tests build tests
+docker compose run --rm tests python perfiles.py
+```
+La prueba ingresa 6 veces, y eso cuenta para el límite de 10 ingresos por minuto por IP. Si responde `429`, esperar un minuto.
+
+#### Rotación de una credencial de servicio sin interrupción (`infra/scripts/rotar-secreto.ps1`)
+Con el sistema en ejecución, aplica a la credencial `gateway → inventory` (`GW_INVENTORY_SECRET`) los tres pasos del procedimiento del Módulo 6:
+1. Vault genera una credencial nueva, e `inventory` acepta la anterior y la nueva.
+2. El gateway pasa a usar la credencial nueva.
+3. `inventory` deja de aceptar la anterior.
+
+Después de cada paso muestra solo las huellas de las credenciales (primeros 8 caracteres del SHA-256, nunca el valor) y consulta el catálogo por el gateway, lo que demuestra que el servicio no se cortó. Al final llama directamente a `inventory` con la credencial anterior y obtiene `403` (`service_call_rejected` en el log). También actualiza `GW_INVENTORY_SECRET` en `.env`, para que un `docker compose up` posterior cargue la credencial nueva y no la revocada.
+```bash
+powershell -ExecutionPolicy Bypass -File infra/scripts/rotar-secreto.ps1
+```
+El script reinicia los servicios con `docker compose restart` y no con `up`, porque `up` (y también `run`) vuelve a ejecutar `vault-init`, que recarga en Vault los secretos del `.env`.
+
 #### Detener, reiniciar y solucionar problemas
 
 | Situación | Procedimiento |
