@@ -58,20 +58,31 @@ Reiniciar "inventory"
 Huellas "Tras paso 3:"
 Catalogo
 
-Write-Host ""
-Write-Host "Comprobación: llamada directa a inventory con la credencial ANTERIOR" -ForegroundColor Cyan
-$anterior = Vault "cat /tmp/rotacion/anterior"
-$script = "import sys, httpx, ssl; ctx = ssl.create_default_context(cafile='/certs/ca.crt'); " +
-          "r = httpx.get('https://inventory:8300/products', verify=ctx, headers={'X-Service-Credential': sys.stdin.read().strip()}); print(r.status_code, r.text)"
-$respuesta = $anterior | docker compose exec -T gateway python -c $script 2>$null
-$anterior = $null
-Write-Host "  $respuesta"
-docker compose logs --no-color --tail 20 inventory 2>$null | Select-String "service_call_rejected" | Select-Object -Last 1 |
-    ForEach-Object { Write-Host ("  " + $_.Line.Substring($_.Line.IndexOf("{"))) }
-# La semilla del .env también se actualiza: si luego se ejecuta "docker compose up", vault-init carga la credencial nueva y no la revocada.
+# La semilla del .env se actualiza antes de la comprobación, para que quede hecha aunque la comprobación falle:
+# si luego se ejecuta "docker compose up", vault-init carga la credencial nueva y no la revocada.
 $nueva = Vault "cat /tmp/rotacion/nueva"
 (Get-Content .env) -replace '^GW_INVENTORY_SECRET=.*$', "GW_INVENTORY_SECRET=$nueva" | Set-Content -Encoding ascii .env
 $nueva = $null
+
+Write-Host ""
+Write-Host "Comprobación: llamada directa a inventory con la credencial ANTERIOR" -ForegroundColor Cyan
+$anterior = Vault "cat /tmp/rotacion/anterior"
+# Con la consola en UTF-8 (chcp 65001), Windows PowerShell 5.1 antepone un BOM a lo que envía por tubería (INC-05):
+# se fija UTF-8 sin BOM y, además, Python descarta el BOM si llega igual.
+$OutputEncoding = New-Object System.Text.UTF8Encoding $false
+$script = "import sys, httpx, ssl; ctx = ssl.create_default_context(cafile='/certs/ca.crt'); " +
+          "r = httpx.get('https://inventory:8300/products', verify=ctx, headers={'X-Service-Credential': sys.stdin.buffer.read().decode('utf-8-sig').strip()}); print(r.status_code, r.text)"
+$respuesta = (($anterior | docker compose exec -T gateway python -c $script 2>$null) | Out-String).Trim()
+$anterior = $null
+Write-Host "  $respuesta"
+if ($respuesta -notmatch '^403') {
+    Vault "rm -rf /tmp/rotacion" | Out-Null
+    Write-Host "ERROR: la llamada con la credencial anterior no respondió 403. No se puede confirmar la revocación." -ForegroundColor Red
+    Write-Host "La semilla GW_INVENTORY_SECRET del .env ya quedó actualizada con la credencial nueva." -ForegroundColor Red
+    exit 1
+}
+docker compose logs --no-color --tail 20 inventory 2>$null | Select-String "service_call_rejected" | Select-Object -Last 1 |
+    ForEach-Object { Write-Host ("  " + $_.Line.Substring($_.Line.IndexOf("{"))) }
 Vault "rm -rf /tmp/rotacion" | Out-Null
 
 Write-Host ""
