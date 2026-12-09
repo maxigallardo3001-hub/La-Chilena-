@@ -2,6 +2,7 @@
 # Nunca muestra el valor de la credencial: solo su huella (primeros 8 caracteres del SHA-256).
 $ErrorActionPreference = "Stop"
 Set-Location (Resolve-Path (Join-Path $PSScriptRoot "..\.."))
+$ErrorActionPreference = "Continue"
 
 function Vault([string]$comando) {
     $salida = docker compose exec -T vault sh -c "export VAULT_TOKEN=`$VAULT_DEV_ROOT_TOKEN_ID; $comando" 2>$null
